@@ -35,7 +35,7 @@ endpoints:
         The returned url is a pre-signed AWS S3 GET (SigV4, eu-central-1, X-Amz-Expires=600)
         on bucket firmware-management-files-20221007093507053400000001, key
         delta/{desiredVersion}/{currentVersion}. It is fetched WITHOUT the Authorization
-        header — the signature in the query string is the only credential.
+        header - the signature in the query string is the only credential.
       authenticated: true
     headers:
       Authorization: Bearer {APPLICATION_JWT_TOKEN}
