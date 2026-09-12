@@ -25,3 +25,41 @@ endpoints:
       - status: 403
         description: Forbidden
         content: '{"error": "Token not found"}'
+  - httpMethods: [ "GET" ]
+    uri: v1/firmwares/deltas/{desiredVersion}/{currentVersion}
+    metadata:
+      title: Get Firmware Delta (SA5+)
+      description: >
+        Retrieve the download location of the delta image that upgrades a bike from
+        currentVersion to desiredVersion. USE https://fima.production.vanmoof.cloud
+        The returned url is a pre-signed AWS S3 GET (SigV4, eu-central-1, X-Amz-Expires=600)
+        on bucket firmware-management-files-20221007093507053400000001, key
+        delta/{desiredVersion}/{currentVersion}. It is fetched WITHOUT the Authorization
+        header — the signature in the query string is the only credential.
+      authenticated: true
+    headers:
+      Authorization: Bearer {APPLICATION_JWT_TOKEN}
+    urlParameters:
+      desiredVersion:
+        name: desiredVersion
+        description: The firmware version to upgrade to, as returned by v1/firmwares/last (e.g. v1.5.0-main).
+        type: string
+        required: true
+      currentVersion:
+        name: currentVersion
+        description: The firmware version currently on the bike, read over BLE (e.g. v1.4.0-main).
+        type: string
+        required: true
+    responses:
+      - status: 200
+        description: Success
+        content: >
+          {
+            "url": "https://firmware-management-files-20221007093507053400000001.s3.amazonaws.com/delta/{desiredVersion}/{currentVersion}?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential={access_key}%2F{yyyymmdd}%2Feu-central-1%2Fs3%2Faws4_request&X-Amz-Date={yyyymmddThhmmssZ}&X-Amz-Expires=600&X-Amz-SignedHeaders=host&X-Amz-Security-Token={sts_token}&X-Amz-Signature={signature}",
+            "version": "{desiredVersion}",
+            "previous": "{currentVersion}",
+            "checksumSHA256": "{sha256}"
+          }
+      - status: 403
+        description: Forbidden
+        content: '{"error": "Token not found"}'
