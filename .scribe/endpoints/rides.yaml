@@ -40,3 +40,354 @@ endpoints:
       - status: 401
         description: Unauthorized
         content: '{"error":"Unauthorized"}'
+
+  # Tenjin (tenjin.vanmoof.com/api/v1)
+  - httpMethods: [ "PATCH" ]
+    uri: api/v1/riders/{riderID}/preferences
+    metadata:
+      title: Update Rider Preferences
+      description: >
+        Update rider preferences. The app sends one of two bodies: {"recordRides": bool} (RecordRidesPreference)
+        or {"city": "{COUNTRY CITY}"} (CityPreference). USE https://tenjin.vanmoof.com
+      authenticated: true
+    headers:
+      Api-Key: fcb38d47-f14b-30cf-843b-26283f6a5819
+      Authorization: Bearer {YOUR_AUTH_TOKEN}
+      Content-Type: application/json; charset=utf-8
+      Host: tenjin.vanmoof.com
+    urlParameters:
+      riderID:
+        name: riderID
+        description: The UUID of the rider.
+        type: string
+        required: true
+    bodyParameters:
+      recordRides:
+        name: recordRides
+        description: Whether rides should be recorded. Send either this or city.
+        type: boolean
+        required: false
+      city:
+        name: city
+        description: City code, e.g. "DE FRA". Send either this or recordRides.
+        type: string
+        required: false
+
+  - httpMethods: [ "DELETE" ]
+    uri: api/v1/riders/{riderID}/city
+    metadata:
+      title: Remove Rider City
+      description: Clear the rider's city preference. USE https://tenjin.vanmoof.com
+      authenticated: true
+    headers:
+      Api-Key: fcb38d47-f14b-30cf-843b-26283f6a5819
+      Authorization: Bearer {YOUR_AUTH_TOKEN}
+      Host: tenjin.vanmoof.com
+    urlParameters:
+      riderID:
+        name: riderID
+        description: The UUID of the rider.
+        type: string
+        required: true
+
+  - httpMethods: [ "DELETE" ]
+    uri: api/v1/riders/{riderID}
+    metadata:
+      title: Delete Rider
+      description: Delete the rider and their ride data from Tenjin. USE https://tenjin.vanmoof.com
+      authenticated: true
+    headers:
+      Api-Key: fcb38d47-f14b-30cf-843b-26283f6a5819
+      Authorization: Bearer {YOUR_AUTH_TOKEN}
+      Host: tenjin.vanmoof.com
+    urlParameters:
+      riderID:
+        name: riderID
+        description: The UUID of the rider.
+        type: string
+        required: true
+
+  - httpMethods: [ "POST" ]
+    uri: api/v1/riders/{riderID}/bikes
+    metadata:
+      title: Register Rider Bikes
+      description: >
+        Tell Tenjin which bikes belong to the rider.
+        Each entry is a TenjinVehicle {vehicleID, controller}. USE https://tenjin.vanmoof.com
+      authenticated: true
+    headers:
+      Api-Key: fcb38d47-f14b-30cf-843b-26283f6a5819
+      Authorization: Bearer {YOUR_AUTH_TOKEN}
+      Content-Type: application/json; charset=utf-8
+      Host: tenjin.vanmoof.com
+    urlParameters:
+      riderID:
+        name: riderID
+        description: The UUID of the rider.
+        type: string
+        required: true
+    bodyParameters:
+      bikes:
+        name: bikes
+        description: 'List of {"vehicleID": "{frame number}", "controller": "{controller}"} objects.'
+        type: object[]
+        required: true
+
+  - httpMethods: [ "POST" ]
+    uri: api/v1/riders/{riderID}/bikes/{vehicleId}/events
+    metadata:
+      title: Upload Ride Events
+      description: >
+        Upload a batch of telemetry events recorded over BLE during rides.
+        Each field is a list of {date, ...} entries. Note the vendor Content-Type. USE https://tenjin.vanmoof.com
+      authenticated: true
+    headers:
+      Api-Key: fcb38d47-f14b-30cf-843b-26283f6a5819
+      Authorization: Bearer {YOUR_AUTH_TOKEN}
+      Content-Type: application/vnd.vanmoof.events.batch.types+json
+      Host: tenjin.vanmoof.com
+    urlParameters:
+      riderID:
+        name: riderID
+        description: The UUID of the rider.
+        type: string
+        required: true
+      vehicleId:
+        name: vehicleId
+        description: The frame number of the vehicle.
+        type: string
+        required: true
+    bodyParameters:
+      speed:
+        name: speed
+        description: 'List of {"date", "speed"} entries.'
+        type: object[]
+        required: false
+      smartmodule_battery:
+        name: smartmodule_battery
+        description: 'List of {"date", "level"} entries.'
+        type: object[]
+        required: false
+      motor_battery:
+        name: motor_battery
+        description: 'List of {"date", "level"} entries.'
+        type: object[]
+        required: false
+      power_level:
+        name: power_level
+        description: 'List of {"date", "level"} entries.'
+        type: object[]
+        required: false
+      total_distance:
+        name: total_distance
+        description: 'List of {"date", "distance"} entries.'
+        type: object[]
+        required: false
+      ble_connection:
+        name: ble_connection
+        description: 'List of {"date", "state"} entries.'
+        type: object[]
+        required: false
+      speed_limit:
+        name: speed_limit
+        description: 'List of {"date", "limit"} entries.'
+        type: object[]
+        required: false
+      lock_state:
+        name: lock_state
+        description: 'List of {"date", "state"} entries.'
+        type: object[]
+        required: false
+      errors:
+        name: errors
+        description: 'List of {"date", "codes"} entries.'
+        type: object[]
+        required: false
+      total_calories:
+        name: total_calories
+        description: 'List of {"date", "calories"} entries.'
+        type: object[]
+        required: false
+
+  - httpMethods: [ "GET" ]
+    uri: api/v1/rides/{riderID}/{vehicleId}/weekly
+    metadata:
+      title: Get Weekly Rides
+      description: >
+        Paged weekly ride overview with summary, week, world and city comparison.
+        USE https://tenjin.vanmoof.com
+      authenticated: true
+    headers:
+      Api-Key: fcb38d47-f14b-30cf-843b-26283f6a5819
+      Authorization: Bearer {YOUR_AUTH_TOKEN}
+      Host: tenjin.vanmoof.com
+    urlParameters:
+      riderID:
+        name: riderID
+        description: The UUID of the rider.
+        type: string
+        required: true
+      vehicleId:
+        name: vehicleId
+        description: The frame number of the vehicle.
+        type: string
+        required: true
+    queryParameters:
+      lastSeenWeek:
+        name: lastSeenWeek
+        description: Start date (yyyy-MM-dd) of the last week already loaded, for paging.
+        type: string
+        required: false
+      limit:
+        name: limit
+        description: Number of weeks to return.
+        type: integer
+        required: false
+    responses:
+      - status: 200
+        description: Success
+        content:
+          carousel:
+            summary: {averageDistance: 0, totalRides: 0, averageDuration: 0, averageSpeed: 0, totalDistance: 0}
+            week: {averageDistance: 0, totalRides: 0, averageDuration: 0, totalDistance: 0, startDate: "2026-01-05", weekData: []}
+            world: {averageDistance: 0, totalRides: 0, averageDuration: 0}
+            city: {name: "Frankfurt", averageDistance: 0, totalRides: 0, averageDuration: 0}
+          section:
+            - startDate: "2026-01-05"
+              weeklyRecap: {}
+              rides:
+                - id: "{ride_id}"
+                  startDate: "{ISO8601 Date}"
+                  durationMilli: 0
+                  distance: 0
+                  speeds: []
+  - httpMethods: [ "GET" ]
+    uri: api/v1/ride/{riderID}/{vehicleId}
+    metadata:
+      title: Get Ride
+      description: Retrieve a single ride with speed and battery series. USE https://tenjin.vanmoof.com
+      authenticated: true
+    headers:
+      Api-Key: fcb38d47-f14b-30cf-843b-26283f6a5819
+      Authorization: Bearer {YOUR_AUTH_TOKEN}
+      Host: tenjin.vanmoof.com
+    urlParameters:
+      riderID:
+        name: riderID
+        description: The UUID of the rider.
+        type: string
+        required: true
+      vehicleId:
+        name: vehicleId
+        description: The frame number of the vehicle.
+        type: string
+        required: true
+    queryParameters:
+      id:
+        name: id
+        description: The ride ID.
+        type: string
+        required: true
+    responses:
+      - status: 200
+        description: Success
+        content:
+          startDate: "{ISO8601 Date}"
+          endDate: "{ISO8601 Date}"
+          speeds: [{date: "{ISO8601 Date}", speed: 0}]
+          batteryLevels: [{date: "{ISO8601 Date}", level: 0}]
+          distance: 0
+          averageSpeed: 0
+          maximumSpeed: 0
+          batteryDelta: 0
+          stops: 0
+          durationMilli: 0
+          calories: 0
+
+  - httpMethods: [ "DELETE" ]
+    uri: api/v1/ride/{riderID}/{vehicleId}
+    metadata:
+      title: Delete Ride
+      description: Delete a single ride, with a reason. USE https://tenjin.vanmoof.com
+      authenticated: true
+    headers:
+      Api-Key: fcb38d47-f14b-30cf-843b-26283f6a5819
+      Authorization: Bearer {YOUR_AUTH_TOKEN}
+      Host: tenjin.vanmoof.com
+    urlParameters:
+      riderID:
+        name: riderID
+        description: The UUID of the rider.
+        type: string
+        required: true
+      vehicleId:
+        name: vehicleId
+        description: The frame number of the vehicle.
+        type: string
+        required: true
+    queryParameters:
+      id:
+        name: id
+        description: The ride ID.
+        type: string
+        required: true
+      reason:
+        name: reason
+        description: Why the ride is deleted. One of interrupted, falsePositive, distorted.
+        type: string
+        required: true
+
+  - httpMethods: [ "POST" ]
+    uri: api/v1/rides/{riderID}/{vehicleId}/merge
+    metadata:
+      title: Merge Rides
+      description: Merge several rides into one. The ride IDs are passed as repeated id query parameters. USE https://tenjin.vanmoof.com
+      authenticated: true
+    headers:
+      Api-Key: fcb38d47-f14b-30cf-843b-26283f6a5819
+      Authorization: Bearer {YOUR_AUTH_TOKEN}
+      Host: tenjin.vanmoof.com
+    urlParameters:
+      riderID:
+        name: riderID
+        description: The UUID of the rider.
+        type: string
+        required: true
+      vehicleId:
+        name: vehicleId
+        description: The frame number of the vehicle.
+        type: string
+        required: true
+    queryParameters:
+      id:
+        name: id
+        description: Ride ID to merge; repeat for each ride (id=a&id=b).
+        type: string[]
+        required: true
+        
+  - httpMethods: [ "GET" ]
+    uri: api/v1/images/{bikeModel}
+    metadata:
+      title: Get Bike Image
+      description: Retrieve image URLs for a bike model in several sizes. USE https://tenjin.vanmoof.com
+      authenticated: true
+    headers:
+      Api-Key: fcb38d47-f14b-30cf-843b-26283f6a5819
+      Authorization: Bearer {YOUR_AUTH_TOKEN}
+      Host: tenjin.vanmoof.com
+    urlParameters:
+      bikeModel:
+        name: bikeModel
+        description: The bike model.
+        type: string
+        required: true
+    responses:
+      - status: 200
+        description: Success
+        content:
+          model: "{bikeModel}"
+          framing: "{framing}"
+          sizes:
+            - url: "{image_url}"
+              width: 0
+              height: 0
