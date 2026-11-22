@@ -19,6 +19,10 @@
 - ```https://ahu1bmlh6eiku-ats.iot.eu-central-1.amazonaws.com``` *-> AWS IoT Core*
 - ```https://cognito-idp.eu-central-1.amazonaws.com/eu-central-1_vLjscxtcd``` *-> Cognito OIDC login (26.6)*
 
+### deprecated 
+
+```v8/getBikeDataHash```, ```v8/getCustomerDataHash```, ```v8/getDevices```, ```v8/registrationToken```, ```biketracking v1/rider/bikes```.
+
 ## Staging API
 ```
 curl --location --request POST 'https://api-staging.vanmoof-api.com/v8/createCustomer' \
