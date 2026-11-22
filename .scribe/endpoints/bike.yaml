@@ -1211,3 +1211,36 @@ endpoints:
         description: Success
         content: '{"message": "{signed_message}", "message_id": "{message_id}"}'
 
+  - httpMethods: [ "POST" ]
+    uri: bikes/{bike_id}/secure-message/animation-colors
+    metadata:
+      title: Create Animation Colors Message
+      description: >
+        Have the cloud sign a message that sets the bike's animation colour theme
+      authenticated: true
+      baseUrl: https://bikeapi.production.vanmoof.cloud
+    headers:
+      Authorization: Bearer {YOUR_AUTH_TOKEN}
+      Content-Type: application/json; charset=utf-8
+    urlParameters:
+      bike_id:
+        name: bike_id
+        description: The frame number of the bike.
+        type: string
+        required: true
+    bodyParameters:
+      challenge:
+        name: challenge
+        description: The challenge read from the bike over BLE.
+        type: string
+        required: true
+      color_mode:
+        name: color_mode
+        description: The animation colour theme to apply.
+        type: string
+        required: true
+    responses:
+      - status: 200
+        description: Success
+        content: '{"message": "{signed_message}"}'
+
