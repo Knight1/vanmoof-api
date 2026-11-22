@@ -62,3 +62,66 @@ endpoints:
       - status: 403
         description: Forbidden
         content: '{"error": "Token not found"}'
+
+  # Firmware Management v3 (firmwaremanagement.production.vanmoof.cloud/v3)
+  - httpMethods: [ "GET" ]
+    uri: v3/version/{bike_id}/next
+    metadata:
+      title: Get Next Firmware Version (v3)
+      description: >
+        Ask which firmware the given vehicle should install next, based on its current version.
+        Unlike v1, the response carries the download url directly.
+        USE https://firmwaremanagement.production.vanmoof.cloud
+      authenticated: true
+    headers:
+      Authorization: Bearer {APPLICATION_JWT_TOKEN}
+    urlParameters:
+      bike_id:
+        name: bike_id
+        description: The frame number of the vehicle.
+        type: string
+        required: true
+    queryParameters:
+      current:
+        name: current
+        description: The firmware version currently on the bike, read over BLE.
+        type: string
+        required: true
+    responses:
+      - status: 200
+        description: Success
+        content: >
+          {
+            "version": "{version}",
+            "url": "{download_url}",
+            "release_notes": {}
+          }
+
+  - httpMethods: [ "POST" ]
+    uri: v3/report/{bike_id}/status
+    metadata:
+      title: Report Firmware Update Status (v3)
+      description: >
+        Report the result of a firmware update back to the server after flashing.
+        USE https://firmwaremanagement.production.vanmoof.cloud
+      authenticated: true
+    headers:
+      Authorization: Bearer {APPLICATION_JWT_TOKEN}
+      Content-Type: application/json; charset=utf-8
+    urlParameters:
+      bike_id:
+        name: bike_id
+        description: The frame number of the vehicle.
+        type: string
+        required: true
+    bodyParameters:
+      version:
+        name: version
+        description: The firmware version that was installed.
+        type: string
+        required: true
+      status:
+        name: status
+        description: Result of the update. One of SUCCESS, FAILED.
+        type: string
+        required: true
