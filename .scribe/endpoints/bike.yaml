@@ -1182,3 +1182,32 @@ endpoints:
             "messages_available": 0
           }
 
+  - httpMethods: [ "POST" ]
+    uri: bikes/{bike_id}/secure-message/next
+    metadata:
+      title: Get Next Secure Message
+      description: >
+        Fetch the next queued signed message for the bike. The app passes the challenge it read from
+        the bike over BLE, and relays the returned message back to the bike.
+      authenticated: true
+      baseUrl: https://bikeapi.production.vanmoof.cloud
+    headers:
+      Authorization: Bearer {YOUR_AUTH_TOKEN}
+      Content-Type: application/json; charset=utf-8
+    urlParameters:
+      bike_id:
+        name: bike_id
+        description: The frame number of the bike.
+        type: string
+        required: true
+    bodyParameters:
+      challenge:
+        name: challenge
+        description: The challenge read from the bike over BLE.
+        type: string
+        required: true
+    responses:
+      - status: 200
+        description: Success
+        content: '{"message": "{signed_message}", "message_id": "{message_id}"}'
+
