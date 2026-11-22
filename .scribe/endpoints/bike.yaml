@@ -1269,7 +1269,7 @@ endpoints:
         required: true
       config:
         name: config
-        description: The motor configuration to apply (e.g. mode-25).
+        description: The motor configuration to apply (e.g. mode-25, mode-32).
         type: string
         required: true
     responses:
