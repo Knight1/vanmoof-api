@@ -304,3 +304,81 @@ endpoints:
       - status: 401
         description: Unauthorized
         content: "Unauthorized"
+
+  # Vehicle Registry (vehicleregistry.production.vanmoof.cloud)
+  - httpMethods: [ "POST" ]
+    uri: external/vehicles/register
+    metadata:
+      title: Register Vehicle
+      description: >
+        Register a bike to the current rider using its frame number and validation code
+        USE https://vehicleregistry.production.vanmoof.cloud
+      authenticated: true
+    headers:
+      Authorization: Bearer {APPLICATION_JWT_TOKEN}
+      Content-Type: application/json; charset=utf-8
+      Host: vehicleregistry.production.vanmoof.cloud
+    bodyParameters:
+      vehicle_id:
+        name: vehicle_id
+        description: The frame number of the vehicle.
+        type: string
+        required: true
+      validation_code:
+        name: validation_code
+        description: The validation code supplied with the bike.
+        type: string
+        required: true
+
+  - httpMethods: [ "PATCH" ]
+    uri: external/vehicles/{vehicle_id}
+    metadata:
+      title: Rename Vehicle
+      description: Change the name of a vehicle. USE https://vehicleregistry.production.vanmoof.cloud
+      authenticated: true
+    headers:
+      Authorization: Bearer {APPLICATION_JWT_TOKEN}
+      Content-Type: application/json; charset=utf-8
+      Host: vehicleregistry.production.vanmoof.cloud
+    urlParameters:
+      vehicle_id:
+        name: vehicle_id
+        description: The frame number of the vehicle.
+        type: string
+        required: true
+    bodyParameters:
+      name:
+        name: name
+        description: The new vehicle name.
+        type: string
+        required: true
+
+  - httpMethods: [ "DELETE" ]
+    uri: external/riders/{rider_id}/vehicles/{vehicle_id}
+    metadata:
+      title: Remove Vehicle From Rider
+      description: >
+        Remove a vehicle from the rider's account. The response returns the validation code and a
+        proof-of-ownership URL so the bike can be registered again. USE https://vehicleregistry.production.vanmoof.cloud
+      authenticated: true
+    headers:
+      Authorization: Bearer {APPLICATION_JWT_TOKEN}
+      Host: vehicleregistry.production.vanmoof.cloud
+    urlParameters:
+      rider_id:
+        name: rider_id
+        description: The UUID of the rider.
+        type: string
+        required: true
+      vehicle_id:
+        name: vehicle_id
+        description: The frame number of the vehicle.
+        type: string
+        required: true
+    responses:
+      - status: 200
+        description: Success
+        content:
+          vehicle_id: "{vehicle_id}"
+          validation_code: "{validation_code}"
+          proof_of_ownership_url: "{url}"
