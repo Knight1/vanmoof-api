@@ -1244,3 +1244,35 @@ endpoints:
         description: Success
         content: '{"message": "{signed_message}"}'
 
+  - httpMethods: [ "POST" ]
+    uri: bikes/{bike_id}/secure-message/motor-config
+    metadata:
+      title: Create Motor Config Message
+      description: >
+        Have the cloud sign a message that changes the motor configuration
+      authenticated: true
+      baseUrl: https://bikeapi.production.vanmoof.cloud
+    headers:
+      Authorization: Bearer {YOUR_AUTH_TOKEN}
+      Content-Type: application/json; charset=utf-8
+    urlParameters:
+      bike_id:
+        name: bike_id
+        description: The frame number of the bike.
+        type: string
+        required: true
+    bodyParameters:
+      challenge:
+        name: challenge
+        description: The challenge read from the bike over BLE.
+        type: string
+        required: true
+      config:
+        name: config
+        description: The motor configuration to apply (e.g. mode-25).
+        type: string
+        required: true
+    responses:
+      - status: 200
+        description: Success
+        content: '{"message": "{signed_message}"}'
