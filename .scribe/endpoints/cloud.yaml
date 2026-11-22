@@ -444,3 +444,125 @@ endpoints:
         type: string
         required: true
 
+  - httpMethods: [ "PATCH" ]
+    uri: external/vehicles/{vehicle_id}/accesses/{rider_id}
+    metadata:
+      title: Update Rider Access Duration
+      description: Change when a rider's access to a vehicle expires. USE https://vehicleregistry.production.vanmoof.cloud
+      authenticated: true
+    headers:
+      Authorization: Bearer {APPLICATION_JWT_TOKEN}
+      Content-Type: application/json; charset=utf-8
+      Host: vehicleregistry.production.vanmoof.cloud
+    urlParameters:
+      vehicle_id:
+        name: vehicle_id
+        description: The frame number of the vehicle.
+        type: string
+        required: true
+      rider_id:
+        name: rider_id
+        description: The UUID of the rider.
+        type: string
+        required: true
+    bodyParameters:
+      expires_at:
+        name: expires_at
+        description: New expiry timestamp (ISO8601).
+        type: string
+        required: true
+
+  - httpMethods: [ "DELETE" ]
+    uri: external/vehicles/{vehicle_id}/accesses/{rider_id}
+    metadata:
+      title: Remove Rider Access
+      description: Remove a single rider's access to a vehicle. USE https://vehicleregistry.production.vanmoof.cloud
+      authenticated: true
+    headers:
+      Authorization: Bearer {APPLICATION_JWT_TOKEN}
+      Host: vehicleregistry.production.vanmoof.cloud
+    urlParameters:
+      vehicle_id:
+        name: vehicle_id
+        description: The frame number of the vehicle.
+        type: string
+        required: true
+      rider_id:
+        name: rider_id
+        description: The UUID of the rider.
+        type: string
+        required: true
+
+  - httpMethods: [ "POST" ]
+    uri: external/invitations
+    metadata:
+      title: Create Bike Sharing Invitation (Vehicle Registry)
+      description: >
+        Invite someone to share a vehicle .
+        Replaces v8/createBikeSharingInvitation for SA5+ bikes. USE https://vehicleregistry.production.vanmoof.cloud
+      authenticated: true
+    headers:
+      Authorization: Bearer {APPLICATION_JWT_TOKEN}
+      Content-Type: application/json; charset=utf-8
+      Host: vehicleregistry.production.vanmoof.cloud
+    bodyParameters:
+      invitee_email:
+        name: invitee_email
+        description: The e-mail address of the person to invite.
+        type: string
+        required: true
+      duration:
+        name: duration
+        description: How long the shared access lasts.
+        type: string
+        required: true
+      vehicle_id:
+        name: vehicle_id
+        description: The frame number of the vehicle.
+        type: string
+        required: true
+    responses:
+      - status: 200
+        description: Success
+        content:
+          hash: "{invitation_hash}"
+          invitee_email: "invitee@vanmoof.com"
+
+  - httpMethods: [ "PATCH" ]
+    uri: external/invitations/{invitation_hash}
+    metadata:
+      title: Accept or Decline Invitation
+      description: Accept or decline an incoming bike sharing invitation. USE https://vehicleregistry.production.vanmoof.cloud
+      authenticated: true
+    headers:
+      Authorization: Bearer {APPLICATION_JWT_TOKEN}
+      Content-Type: application/json; charset=utf-8
+      Host: vehicleregistry.production.vanmoof.cloud
+    urlParameters:
+      invitation_hash:
+        name: invitation_hash
+        description: The invitation hash.
+        type: string
+        required: true
+    bodyParameters:
+      status:
+        name: status
+        description: One of ACCEPTED, DECLINED.
+        type: string
+        required: true
+
+  - httpMethods: [ "DELETE" ]
+    uri: external/invitations/{invitation_hash}
+    metadata:
+      title: Revoke Invitation
+      description: Revoke a bike sharing invitation the rider sent. USE https://vehicleregistry.production.vanmoof.cloud
+      authenticated: true
+    headers:
+      Authorization: Bearer {APPLICATION_JWT_TOKEN}
+      Host: vehicleregistry.production.vanmoof.cloud
+    urlParameters:
+      invitation_hash:
+        name: invitation_hash
+        description: The invitation hash.
+        type: string
+        required: true
