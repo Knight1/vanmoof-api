@@ -382,3 +382,65 @@ endpoints:
           vehicle_id: "{vehicle_id}"
           validation_code: "{validation_code}"
           proof_of_ownership_url: "{url}"
+
+  - httpMethods: [ "POST" ]
+    uri: external/vehicles/{vehicle_id}/accesses
+    metadata:
+      title: Create Workshop Access
+      description: >
+        Give a workshop (bike doctor) access to a vehicle.
+        USE https://vehicleregistry.production.vanmoof.cloud
+      authenticated: true
+    headers:
+      Authorization: Bearer {APPLICATION_JWT_TOKEN}
+      Content-Type: application/json; charset=utf-8
+      Host: vehicleregistry.production.vanmoof.cloud
+    urlParameters:
+      vehicle_id:
+        name: vehicle_id
+        description: The frame number of the vehicle.
+        type: string
+        required: true
+    bodyParameters:
+      email:
+        name: email
+        description: The workshop's e-mail address.
+        type: string
+        required: true
+      role:
+        name: role
+        description: The role to grant. The app sends BIKE_DOCTOR.
+        type: string
+        required: true
+    responses:
+      - status: 200
+        description: Success
+        content:
+          vehicle_access:
+            - rider_email: "workshop@example.com"
+              rider_name: "Workshop Name"
+              starts_at: "2026-01-01T01:00:00.000000Z"
+              expires_at: "2026-01-08T01:00:00.000000Z"
+
+  - httpMethods: [ "DELETE" ]
+    uri: external/vehicles/{vehicle_id}/accesses
+    metadata:
+      title: Remove Vehicle Accesses By Role
+      description: Remove every access with the given role(s) from a vehicle, e.g. revoke workshop access. USE https://vehicleregistry.production.vanmoof.cloud
+      authenticated: true
+    headers:
+      Authorization: Bearer {APPLICATION_JWT_TOKEN}
+      Host: vehicleregistry.production.vanmoof.cloud
+    urlParameters:
+      vehicle_id:
+        name: vehicle_id
+        description: The frame number of the vehicle.
+        type: string
+        required: true
+    queryParameters:
+      roles:
+        name: roles
+        description: The role(s) to remove (e.g. BIKE_DOCTOR).
+        type: string
+        required: true
+
