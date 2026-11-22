@@ -1157,3 +1157,28 @@ endpoints:
         description: Success
         content: '{"execution_id": "{execution_id}"}'
 
+  - httpMethods: [ "GET" ]
+    uri: bikes/{bike_id}/secure-message/status
+    metadata:
+      title: Get Secure Message Status
+      description: >
+        Check whether the cloud has signed messages queued for the bike
+      authenticated: true
+      baseUrl: https://bikeapi.production.vanmoof.cloud
+    headers:
+      Authorization: Bearer {YOUR_AUTH_TOKEN}
+    urlParameters:
+      bike_id:
+        name: bike_id
+        description: The frame number of the bike.
+        type: string
+        required: true
+    responses:
+      - status: 200
+        description: Success
+        content: >
+          {
+            "has_messages": false,
+            "messages_available": 0
+          }
+
