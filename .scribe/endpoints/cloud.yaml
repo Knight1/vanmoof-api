@@ -566,3 +566,91 @@ endpoints:
         description: The invitation hash.
         type: string
         required: true
+
+  # Bike Tracking v2 (biketracking.production.vanmoof.cloud/v2)
+  - httpMethods: [ "POST" ]
+    uri: v2/states/{vehicle_id}
+    metadata:
+      title: Update Bike Tracking State
+      description: >
+        Change the tracking state of a vehicle. The app sends one of two bodies: {"missing": ...} to report
+        the bike missing/found (VehicleMissingStatus), or {"location_tracking": ...} to switch location tracking
+        on/off (VehicleLocationTracking). Returns the new state. USE https://biketracking.production.vanmoof.cloud
+      authenticated: true
+    headers:
+      Authorization: Bearer {APPLICATION_JWT_TOKEN}
+      Content-Type: application/json; charset=utf-8
+      Host: biketracking.production.vanmoof.cloud
+    urlParameters:
+      vehicle_id:
+        name: vehicle_id
+        description: The frame number of the vehicle.
+        type: string
+        required: true
+    bodyParameters:
+      missing:
+        name: missing
+        description: Missing state. One of UNCONFIRMED_MISSING, CONFIRMED_MISSING, NOT_MISSING. Send either this or location_tracking.
+        type: string
+        required: false
+      location_tracking:
+        name: location_tracking
+        description: Location tracking mode. One of ALARM_ONLY, ADAPTIVE, CONTINUOUS, DISABLED. Send either this or missing.
+        type: string
+        required: false
+    responses:
+      - status: 200
+        description: Success
+        content:
+          created_at: "2026-01-01T10:00:00.000000Z"
+          missing: "NOT_MISSING"
+          location_tracking: "ADAPTIVE"
+
+  - httpMethods: [ "GET" ]
+    uri: v2/locations/{vehicle_id}
+    metadata:
+      title: Get Bike Locations
+      description: Retrieve recent reported locations of a vehicle. USE https://biketracking.production.vanmoof.cloud
+      authenticated: true
+    headers:
+      Authorization: Bearer {APPLICATION_JWT_TOKEN}
+      Host: biketracking.production.vanmoof.cloud
+    urlParameters:
+      vehicle_id:
+        name: vehicle_id
+        description: The frame number of the vehicle.
+        type: string
+        required: true
+    responses:
+      - status: 200
+        description: Success
+        content:
+          locations:
+            - latitude: 52.3676
+              longitude: 4.9041
+              accuracy: 10
+              created_at: "2026-01-01T10:00:00.000000Z"
+
+  - httpMethods: [ "GET" ]
+    uri: v2/alarms/{vehicle_id}
+    metadata:
+      title: Get Bike Alarms
+      description: Retrieve recent alarm events of a vehicle. USE https://biketracking.production.vanmoof.cloud
+      authenticated: true
+    headers:
+      Authorization: Bearer {APPLICATION_JWT_TOKEN}
+      Host: biketracking.production.vanmoof.cloud
+    urlParameters:
+      vehicle_id:
+        name: vehicle_id
+        description: The frame number of the vehicle.
+        type: string
+        required: true
+    responses:
+      - status: 200
+        description: Success
+        content:
+          alarms:
+            - level: "{level}"
+              created_at: "2026-01-01T10:00:00.000000Z"
+
