@@ -639,6 +639,7 @@ endpoints:
       title: Delete Customer
       description: |
         Delete the authenticated customer's account. 
+        Conditions: All Bikes (including shared ones) removed
       authenticated: true
     headers:
       Authorization: Bearer {YOUR_AUTH_TOKEN}
@@ -655,3 +656,7 @@ endpoints:
         description: Language used for the confirmation e-mail (e.g. en).
         type: string
         required: true
+    responses:
+      - status: 401
+        description: Invalid Credentials
+        content: '{"error":"AuthenticationException","message":"Invalid Credentials"}'
