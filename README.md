@@ -16,6 +16,8 @@
 - ```https://subscription.production.vanmoof.cloud```
 - ```https://biketracking.production.vanmoof.cloud```
 - ```https://biketracking.production.vanmoof.cloud/v2```
+- ```https://ahu1bmlh6eiku-ats.iot.eu-central-1.amazonaws.com``` *-> AWS IoT Core*
+- ```https://cognito-idp.eu-central-1.amazonaws.com/eu-central-1_vLjscxtcd``` *-> Cognito OIDC login (26.6)*
 
 ## Staging API
 ```
