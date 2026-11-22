@@ -654,3 +654,92 @@ endpoints:
             - level: "{level}"
               created_at: "2026-01-01T10:00:00.000000Z"
 
+  # Subscription
+  - httpMethods: [ "GET" ]
+    uri: subscriptions/eligibility
+    metadata:
+      title: Get Subscription Eligibility
+      description: Check whether a vehicle can get a subscription or trial. USE https://subscription.production.vanmoof.cloud
+      authenticated: true
+    headers:
+      Authorization: Bearer {APPLICATION_JWT_TOKEN}
+      Host: subscription.production.vanmoof.cloud
+    queryParameters:
+      vehicle_id:
+        name: vehicle_id
+        description: The frame number of the vehicle.
+        type: string
+        required: true
+    responses:
+      - status: 200
+        description: Success
+        content:
+          trial: true
+          compatible: true
+          reason: null
+
+  - httpMethods: [ "GET" ]
+    uri: subscriptions/preview
+    metadata:
+      title: Preview Subscription Activation
+      description: Show what an activation code would give before activating it. USE https://subscription.production.vanmoof.cloud
+      authenticated: true
+    headers:
+      Authorization: Bearer {APPLICATION_JWT_TOKEN}
+      Host: subscription.production.vanmoof.cloud
+    queryParameters:
+      activation_code:
+        name: activation_code
+        description: The subscription activation code.
+        type: string
+        required: true
+    responses:
+      - status: 200
+        description: Success
+        content:
+          sku: "{sku}"
+          billing_cycle: "YEARLY"
+          trial_duration: "{trial_duration}"
+          next_billing_at: "2027-01-01T01:00:00.000000Z"
+
+  - httpMethods: [ "POST" ]
+    uri: subscriptions/activate
+    metadata:
+      title: Activate Subscription
+      description: Activate a subscription on a vehicle with an activation code. Both values are sent as query parameters. USE https://subscription.production.vanmoof.cloud
+      authenticated: true
+    headers:
+      Authorization: Bearer {APPLICATION_JWT_TOKEN}
+      Host: subscription.production.vanmoof.cloud
+    queryParameters:
+      activation_code:
+        name: activation_code
+        description: The subscription activation code.
+        type: string
+        required: true
+      vehicle_id:
+        name: vehicle_id
+        description: The frame number of the vehicle.
+        type: string
+        required: true
+
+  - httpMethods: [ "GET" ]
+    uri: subscriptions/{id}/magic-link
+    metadata:
+      title: Get Subscription Magic Link
+      description: Get a one-time link to manage a subscription in the web checkout. USE https://subscription.production.vanmoof.cloud
+      authenticated: true
+    headers:
+      Authorization: Bearer {APPLICATION_JWT_TOKEN}
+      Host: subscription.production.vanmoof.cloud
+    urlParameters:
+      id:
+        name: id
+        description: The subscription UUID.
+        type: string
+        required: true
+    responses:
+      - status: 200
+        description: Success
+        content:
+          url: "{magic_link_url}"
