@@ -632,3 +632,26 @@ endpoints:
       - status: 422
         description: Unprocessable Entity
         content: '{"error":"Please provide your ''Api-Key'' header. You can obtain an API key from VanMoof. For more information see the documentation: http:\/\/api.vanmoof-api.com\/apidoc\/my\/pretty","message":"Please provide an API key"}'
+
+  - httpMethods: [ "POST" ]
+    uri: v8/deleteCustomer
+    metadata:
+      title: Delete Customer
+      description: |
+        Delete the authenticated customer's account. 
+      authenticated: true
+    headers:
+      Authorization: Bearer {YOUR_AUTH_TOKEN}
+      Api-Key: fcb38d47-f14b-30cf-843b-26283f6a5819
+      Content-Type: application/json; charset=utf-8
+    bodyParameters:
+      password:
+        name: password
+        description: The current account password.
+        type: string
+        required: true
+      language:
+        name: language
+        description: Language used for the confirmation e-mail (e.g. en).
+        type: string
+        required: true
