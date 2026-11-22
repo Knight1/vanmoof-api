@@ -1079,3 +1079,32 @@ endpoints:
       - status: 403
         description: User not allowed to create certificate for this bike
         content: '{"err": "forbidden"}'
+
+  - httpMethods: [ "GET" ]
+    uri: bikes/{bike_id}
+    metadata:
+      title: Get Bike Info
+      description: >
+        Last known state of the bike as reported to the cloud
+      authenticated: true
+      baseUrl: https://bikeapi.production.vanmoof.cloud
+    headers:
+      Authorization: Bearer {YOUR_AUTH_TOKEN}
+    urlParameters:
+      bike_id:
+        name: bike_id
+        description: The frame number of the bike.
+        type: string
+        required: true
+    responses:
+      - status: 200
+        description: Success
+        content: >
+          {
+            "battery": {"percent": 0, "updated": "{ISO8601 Date}"},
+            "distance": {"kilometers": 0, "updated": "{ISO8601 Date}"},
+            "power": {"state": "{state}", "updated": "{ISO8601 Date}"},
+            "lock": {"state": "{state}", "updated": "{ISO8601 Date}"},
+            "firmware": {"version": "{version}", "updated": "{ISO8601 Date}"},
+            "temperature": {"celsius": 0, "updated": "{ISO8601 Date}"}
+          }
