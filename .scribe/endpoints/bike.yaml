@@ -1136,3 +1136,24 @@ endpoints:
         description: Success
         content: '{"execution_id": "{execution_id}"}'
 
+  - httpMethods: [ "POST" ]
+    uri: bikes/{bike_id}/remote-command/track
+    metadata:
+      title: Remote Track Bike
+      description: >
+        Ask the bike to report its location now, over the bike's cellular connection.
+      authenticated: true
+      baseUrl: https://bikeapi.production.vanmoof.cloud
+    headers:
+      Authorization: Bearer {YOUR_AUTH_TOKEN}
+    urlParameters:
+      bike_id:
+        name: bike_id
+        description: The frame number of the bike.
+        type: string
+        required: true
+    responses:
+      - status: 200
+        description: Success
+        content: '{"execution_id": "{execution_id}"}'
+
