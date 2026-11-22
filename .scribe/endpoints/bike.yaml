@@ -1108,3 +1108,31 @@ endpoints:
             "firmware": {"version": "{version}", "updated": "{ISO8601 Date}"},
             "temperature": {"celsius": 0, "updated": "{ISO8601 Date}"}
           }
+
+  - httpMethods: [ "POST" ]
+    uri: bikes/{vehicle_id}/remote-command/locate
+    metadata:
+      title: Remote Locate Bike
+      description: >
+        Make the bike flash its lights or play a sound remotely, over the bike's cellular connection.
+      authenticated: true
+      baseUrl: https://bikeapi.production.vanmoof.cloud
+    headers:
+      Authorization: Bearer {YOUR_AUTH_TOKEN}
+    urlParameters:
+      vehicle_id:
+        name: vehicle_id
+        description: The frame number of the bike.
+        type: string
+        required: true
+    queryParameters:
+      mode:
+        name: mode
+        description: How the bike should make itself noticed. One of light, sound.
+        type: string
+        required: true
+    responses:
+      - status: 200
+        description: Success
+        content: '{"execution_id": "{execution_id}"}'
+
