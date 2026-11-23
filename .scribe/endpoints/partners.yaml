@@ -6,6 +6,55 @@ description: 'Endpoints used by a partner-shop mechanics (Auth0 login on partner
 
   '
 endpoints:
+- httpMethods: [ "GET" ]
+  uri: authorize
+  metadata:
+    title: Partner Login (Auth0 authorize)
+    description: |
+      Auth0 Universal Login (WebAuth, Authorization Code + PKCE). Default scope "openid profile email", and the app adds "offline_access read:current_user".
+    authenticated: false
+    baseUrl: https://partners.auth.vanmoof.com
+  queryParameters:
+    client_id:
+      name: client_id
+      description: I8aUuqoKSlWdlFrUvzDR3OaTKon4rAMF
+      type: string
+      required: true
+    response_type:
+      name: response_type
+      description: code
+      type: string
+      required: true
+    redirect_uri:
+      name: redirect_uri
+      description: localhost:1234/callback
+      type: string
+      required: true
+    scope:
+      name: scope
+      description: openid profile email offline_access read:current_user
+      type: string
+      required: true
+    audience:
+      name: audience
+      description: https://partners.vanmoof.com
+      type: string
+      required: false
+    code_challenge:
+      name: code_challenge
+      description: PKCE S256 challenge
+      type: string
+      required: true
+    code_challenge_method:
+      name: code_challenge_method
+      description: S256
+      type: string
+      required: true
+    state:
+      name: state
+      description: random
+      type: string
+      required: true
 
 - httpMethods: [ "POST" ]
   uri: oauth/token
