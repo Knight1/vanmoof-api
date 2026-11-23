@@ -12,6 +12,7 @@ endpoints:
     title: Partner Login (Auth0 authorize)
     description: |
       Auth0 Universal Login (WebAuth, Authorization Code + PKCE). Default scope "openid profile email", and the app adds "offline_access read:current_user".
+      USE: partners.auth.vanmoof.com
     authenticated: false
     baseUrl: https://partners.auth.vanmoof.com
   queryParameters:
@@ -60,7 +61,9 @@ endpoints:
   uri: oauth/token
   metadata:
     title: Partner Token Exchange / Refresh (Auth0)
-    description: Exchange the authorization code (grant_type=authorization_code with code_verifier), or refresh (grant_type=refresh_token).
+    description: |
+      Exchange the authorization code (grant_type=authorization_code with code_verifier), or refresh (grant_type=refresh_token).
+      USE: partners.auth.vanmoof.com
     authenticated: false
     baseUrl: https://partners.auth.vanmoof.com
   headers:
@@ -105,7 +108,9 @@ endpoints:
 - httpMethods: [ "GET" ]
   uri: api/v2/users/{userId}
   metadata:
-    title: Get Current User (Auth0 Management API)
+    title: |
+      Get Current User (Auth0 Management API)
+      USE: partners.auth.vanmoof.com
     description: ''
     authenticated: true
     baseUrl: https://partners.auth.vanmoof.com
@@ -122,7 +127,7 @@ endpoints:
   uri: v2/logout
   metadata:
     title: Partner Logout (Auth0)
-    description: ''
+    description: 'USE: partners.auth.vanmoof.com'
     authenticated: false
     baseUrl: https://partners.auth.vanmoof.com
   headers: 
@@ -145,7 +150,7 @@ endpoints:
   uri: parts/{serial}/state
   metadata:
     title: Get Part State
-    description: ''
+    description: 'USE: bikeapi.production.vanmoof.cloud'
     authenticated: true
     baseUrl: https://bikeapi.production.vanmoof.cloud
   headers: 
@@ -167,7 +172,7 @@ endpoints:
   uri: ecus/{serial}
   metadata:
     title: Get Main ECU Info
-    description: Looks up a main ECU by its serial before a swap.
+    description: Looks up a main ECU by its serial before a swap. USE: https://bikeapi.production.vanmoof.cloud
     authenticated: true
     baseUrl: https://bikeapi.production.vanmoof.cloud
   headers: 
@@ -185,7 +190,7 @@ endpoints:
   uri: bikes/{bikeId}/ecu_swap
   metadata:
     title: Main ECU Swap
-    description: Links a new main ECU to the bike.
+    description: Links a new main ECU to the bike. USE: https://bikeapi.production.vanmoof.cloud
     authenticated: true
     baseUrl: https://bikeapi.production.vanmoof.cloud
   headers: 
@@ -214,7 +219,7 @@ endpoints:
   uri: api/bike/{bikeId}/errors/timestamp
   metadata:
     title: Get Bike Error History
-    description: Error log of a bike for a time range.
+    description: Error log of a bike for a time range. USE: https://bikehealth.production.vanmoof.cloud
     authenticated: true
     baseUrl: https://bikehealth.production.vanmoof.cloud
   headers: 
@@ -244,7 +249,7 @@ endpoints:
   metadata:
     title: Upload Bike Log
     description: |
-      Uploads a log read from the bike over BLE (R&D Login required)
+      Uploads a log read from the bike over BLE (R&D Login required). USE: https://bikelogger.vanmoof.com
     authenticated: true
     baseUrl: https://bikelogger.vanmoof.com
   headers: 
@@ -253,6 +258,24 @@ endpoints:
     Content-Type: application/json
     X-Timezone-Offset: '{offset}'
 
+
+- httpMethods: [ "POST" ]
+  uri: v8/serviceSmartmoduleByMacAddress
+  metadata:
+    title: Service Smartmodule
+    description: ''
+    authenticated: true
+    baseUrl: https://api.vanmoof-api.com
+  headers: 
+    Authorization: Bearer {AUTH0_ACCESS_TOKEN}
+    Api-Key: e94988cb-7efa-3ed7-9cff-84fbbd1ae4c9
+    Content-Type: application/json
+  bodyParameters:
+    macAddress:
+      name: macAddress
+      description: Smartmodule MAC address
+      type: string
+      required: true
 
 - httpMethods: [ "POST" ]
   uri: v8/postStolenBikeLocation
