@@ -7,6 +7,52 @@ description: 'Endpoints used by a partner-shop mechanics (Auth0 login on partner
   '
 endpoints:
 
+- httpMethods: [ "POST" ]
+  uri: oauth/token
+  metadata:
+    title: Partner Token Exchange / Refresh (Auth0)
+    description: Exchange the authorization code (grant_type=authorization_code with code_verifier), or refresh (grant_type=refresh_token).
+    authenticated: false
+    baseUrl: https://partners.auth.vanmoof.com
+  headers:
+    Content-Type: application/json
+  bodyParameters:
+    grant_type:
+      name: grant_type
+      description: authorization_code | refresh_token
+      type: string
+      required: true
+    client_id:
+      name: client_id
+      description: I8aUuqoKSlWdlFrUvzDR3OaTKon4rAMF
+      type: string
+      required: true
+    code:
+      name: code
+      description: authorization code
+      type: string
+      required: false
+    code_verifier:
+      name: code_verifier
+      description: PKCE verifier
+      type: string
+      required: false
+    redirect_uri:
+      name: redirect_uri
+      description: same as authorize
+      type: string
+      required: false
+    refresh_token:
+      name: refresh_token
+      description: for grant_type=refresh_token
+      type: string
+      required: false
+  responses:
+  - status: 200
+    description: Success
+    content: '{"access_token":"{JWT}","id_token":"{JWT}","refresh_token":"{token}","token_type":"Bearer","expires_in":86400,"scope":"openid profile
+      email offline_access read:current_user"}'
+
 - httpMethods: [ "GET" ]
   uri: api/v2/users/{userId}
   metadata:
