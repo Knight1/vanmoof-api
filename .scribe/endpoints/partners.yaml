@@ -200,3 +200,42 @@ endpoints:
       description: Bike model name.
       type: string
       required: true
+
+- httpMethods: [ "GET" ]
+  uri: api/bike/{bikeId}/errors/timestamp
+  metadata:
+    title: Get Bike Error History
+    description: Error log of a bike for a time range.
+    authenticated: true
+    baseUrl: https://bikehealth.production.vanmoof.cloud
+  headers:
+    Authorization: Bearer {YOUR_AUTH_TOKEN}
+  urlParameters:
+    bikeId:
+      name: bikeId
+      description: The bike ID.
+      type: string
+      required: true
+  queryParameters:
+    start:
+      name: start
+      description: Start of the range.
+      type: string
+      required: true
+    end:
+      name: end
+      description: End of the range.
+      type: string
+      required: true
+
+- httpMethods: [ "POST" ]
+  uri: log
+  metadata:
+    title: Upload Bike Log
+    description: |
+      Uploads a log read from the bike over BLE (R&D Login required)
+    authenticated: true
+    baseUrl: https://bikelogger.vanmoof.com
+  headers:
+    Authorization: Bearer {YOUR_AUTH_TOKEN}
+    X-Timezone-Offset: '{offset}'
