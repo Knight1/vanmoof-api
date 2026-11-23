@@ -8,6 +8,25 @@ description: 'Endpoints used by a partner-shop mechanics (Auth0 login on partner
 endpoints:
 
 - httpMethods: [ "GET" ]
+  uri: v2/logout
+  metadata:
+    title: Partner Logout (Auth0)
+    description: ''
+    authenticated: false
+    baseUrl: https://partners.auth.vanmoof.com
+  queryParameters:
+    federated:
+      name: federated
+      description: flag, no value
+      type: string
+      required: true
+    client_id:
+      name: client_id
+      description: I8aUuqoKSlWdlFrUvzDR3OaTKon4rAMF
+      type: string
+      required: true
+
+- httpMethods: [ "GET" ]
   uri: parts/{serial}/state
   metadata:
     title: Get Part State (swap gating)
