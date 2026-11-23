@@ -166,7 +166,9 @@ endpoints:
     uri: v1/rider/bikes
     metadata:
       title: Bike Tracking
-      description: Bike Tracking. USE https://biketracking.production.vanmoof.cloud
+      description: >
+        Bike Tracking. USE https://biketracking.production.vanmoof.cloud
+        It is the same response as v1/bike-hunter/bikes. Deprecated: use the v2 states/locations/alarms endpoints.
       authenticated: true
     headers:
       Authorization: Bearer {APPLICATION_JWT_TOKEN}
@@ -175,7 +177,20 @@ endpoints:
       - status: 200
         description: Success
         content:
-          items: []
+          items:
+            - bikeId: "{bikeId}"
+              mainEcuSerial: "{serial}"
+              status:
+                name: "normal | abandoned | confirmed_missing"
+                createdAt: "{ISO8601}"
+              lastLocation:
+                latitude: 52.3676
+                longitude: 4.9041
+                uncertainty: 10
+                datetime: "{ISO8601}"
+                createdAt: "{ISO8601}"
+                updatedAt: "{ISO8601}"
+              locations: []
       - status: 401
         description: Unauthorized
         content: "Unauthorized"
