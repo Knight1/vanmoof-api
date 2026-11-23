@@ -194,6 +194,38 @@ endpoints:
       - status: 401
         description: Unauthorized
         content: "Unauthorized"
+
+  - httpMethods: [ "GET" ]
+    uri: v1/rider/bikes/{bikeId}/alarms
+    metadata:
+      title: Bike Tracking Alarms (v1)
+      description: >
+        Deprecated. replaced by v2/alarms.
+        USE https://biketracking.production.vanmoof.cloud
+      authenticated: true
+    headers:
+      Authorization: Bearer {APPLICATION_JWT_TOKEN}
+    urlParameters:
+      bikeId:
+        name: bikeId
+        description: Bike ID.
+        type: string
+        required: true
+    queryParameters:
+      startAt:
+        name: startAt
+        description: Only alarms after this time.
+        type: string
+        required: false
+    responses:
+      - status: 200
+        description: Success
+        content:
+          items:
+            - level: 1
+              triggeredAt: "{ISO8601}"
+          total: 1
+
   - httpMethods: [ "GET" ]
     uri: v2/states/{vehicle_id}
     metadata:

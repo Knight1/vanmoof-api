@@ -1250,6 +1250,7 @@ endpoints:
       title: Create Motor Config Message
       description: >
         Have the cloud sign a message that changes the motor configuration. Only mode-25 and mode-32 are known yet.
+        Fixie calls this same endpoint for its speed-limit setting.
       authenticated: true
       baseUrl: https://bikeapi.production.vanmoof.cloud
     headers:
