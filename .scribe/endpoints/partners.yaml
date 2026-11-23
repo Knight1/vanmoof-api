@@ -6,3 +6,23 @@ description: 'Endpoints used by a partner-shop mechanics (Auth0 login on partner
 
   '
 endpoints:
+
+- httpMethods: [ "GET" ]
+  uri: parts/{serial}/state
+  metadata:
+    title: Get Part State (swap gating)
+    description: ''
+    authenticated: true
+    baseUrl: https://bikeapi.production.vanmoof.cloud
+  headers:
+    Authorization: Bearer {YOUR_AUTH_TOKEN}
+  urlParameters:
+    serial:
+      name: serial
+      description: Serial number of the part.
+      type: string
+      required: true
+  responses:
+  - status: 200
+    description: Success
+    content: "{\n  \"swapState\": \"ok | warning | blocked\",\n  \"reason\": \"{optional string}\"\n}\n"
