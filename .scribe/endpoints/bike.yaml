@@ -210,8 +210,8 @@ endpoints:
         required: true
     responses:
       - status: 200
-        description: Success #TODO: Example missing
-        content: '{}'
+        description: Success
+        content: '{"frameNumber": "{frameNumber}", "locations": [{"lat": 52.3676, "long": 4.9041}]}'
       - status: 400
         description: Bike Not Stolen
         content: '{"error":"BikeNotStolenException","message":"Bike not stolen"}'
