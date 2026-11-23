@@ -45,3 +45,47 @@ endpoints:
   - status: 200
     description: Success
     content: "{\n  \"swapState\": \"ok | warning | blocked\",\n  \"reason\": \"{optional string}\"\n}\n"
+
+- httpMethods: [ "GET" ]
+  uri: ecus/{serial}
+  metadata:
+    title: Get Main ECU Info
+    description: Looks up a main ECU by its serial before a swap.
+    authenticated: true
+    baseUrl: https://bikeapi.production.vanmoof.cloud
+  headers:
+    Authorization: Bearer {YOUR_AUTH_TOKEN}
+  urlParameters:
+    serial:
+      name: serial
+      description: Main ECU serial.
+      type: string
+      required: true
+
+- httpMethods: [ "POST" ]
+  uri: bikes/{bikeId}/ecu_swap
+  metadata:
+    title: Main ECU Swap
+    description: Links a new main ECU to the bike.
+    authenticated: true
+    baseUrl: https://bikeapi.production.vanmoof.cloud
+  headers:
+    Authorization: Bearer {YOUR_AUTH_TOKEN}
+    Content-Type: application/json
+  urlParameters:
+    bikeId:
+      name: bikeId
+      description: The bike ID.
+      type: string
+      required: true
+  bodyParameters:
+    main_ecu_serial:
+      name: main_ecu_serial
+      description: Serial of the new main ECU.
+      type: string
+      required: true
+    model:
+      name: model
+      description: Bike model name.
+      type: string
+      required: true
