@@ -249,6 +249,35 @@ endpoints:
       type: string
       required: true
 
+- httpMethods: [ "POST" ]
+  uri: bikes/{bikeId}/sim_state
+  metadata:
+    title: Update Modem SIM State
+    description: Report the network registration state of the SIM. USE: https://bikeapi.production.vanmoof.cloud
+    authenticated: true
+    baseUrl: https://bikeapi.production.vanmoof.cloud
+  headers: 
+    Authorization: Bearer {AUTH0_ACCESS_TOKEN}
+    Api-Key: e94988cb-7efa-3ed7-9cff-84fbbd1ae4c9
+    Content-Type: application/json
+  urlParameters:
+    bikeId:
+      name: bikeId
+      description: The bike ID.
+      type: string
+      required: true
+  bodyParameters:
+    reg:
+      name: reg
+      description: Network registration state.
+      type: string
+      required: true
+    imsi:
+      name: imsi
+      description: SIM IMSI.
+      type: string
+      required: true
+
 - httpMethods: [ "GET" ]
   uri: api/bike/{bikeId}/errors/timestamp
   metadata:
