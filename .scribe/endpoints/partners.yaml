@@ -8,6 +8,22 @@ description: 'Endpoints used by a partner-shop mechanics (Auth0 login on partner
 endpoints:
 
 - httpMethods: [ "GET" ]
+  uri: api/v2/users/{userId}
+  metadata:
+    title: Get Current User (Auth0 Management API)
+    description: ''
+    authenticated: true
+    baseUrl: https://partners.auth.vanmoof.com
+  headers:
+    Authorization: Bearer {AUTH0_ACCESS_TOKEN}
+  urlParameters:
+    userId:
+      name: userId
+      description: Auth0 user id (sub)
+      type: string
+      required: true
+
+- httpMethods: [ "GET" ]
   uri: v2/logout
   metadata:
     title: Partner Logout (Auth0)
