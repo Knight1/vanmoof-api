@@ -125,6 +125,10 @@ endpoints:
     description: ''
     authenticated: false
     baseUrl: https://partners.auth.vanmoof.com
+  headers: 
+    Authorization: Bearer {AUTH0_ACCESS_TOKEN}
+    Api-Key: e94988cb-7efa-3ed7-9cff-84fbbd1ae4c9
+    Content-Type: application/json
   queryParameters:
     federated:
       name: federated
@@ -140,12 +144,14 @@ endpoints:
 - httpMethods: [ "GET" ]
   uri: parts/{serial}/state
   metadata:
-    title: Get Part State (swap gating)
+    title: Get Part State
     description: ''
     authenticated: true
     baseUrl: https://bikeapi.production.vanmoof.cloud
-  headers:
-    Authorization: Bearer {YOUR_AUTH_TOKEN}
+  headers: 
+    Authorization: Bearer {AUTH0_ACCESS_TOKEN}
+    Api-Key: e94988cb-7efa-3ed7-9cff-84fbbd1ae4c9
+    Content-Type: application/json
   urlParameters:
     serial:
       name: serial
@@ -164,8 +170,10 @@ endpoints:
     description: Looks up a main ECU by its serial before a swap.
     authenticated: true
     baseUrl: https://bikeapi.production.vanmoof.cloud
-  headers:
-    Authorization: Bearer {YOUR_AUTH_TOKEN}
+  headers: 
+    Authorization: Bearer {AUTH0_ACCESS_TOKEN}
+    Api-Key: e94988cb-7efa-3ed7-9cff-84fbbd1ae4c9
+    Content-Type: application/json
   urlParameters:
     serial:
       name: serial
@@ -180,8 +188,9 @@ endpoints:
     description: Links a new main ECU to the bike.
     authenticated: true
     baseUrl: https://bikeapi.production.vanmoof.cloud
-  headers:
-    Authorization: Bearer {YOUR_AUTH_TOKEN}
+  headers: 
+    Authorization: Bearer {AUTH0_ACCESS_TOKEN}
+    Api-Key: e94988cb-7efa-3ed7-9cff-84fbbd1ae4c9
     Content-Type: application/json
   urlParameters:
     bikeId:
@@ -208,8 +217,10 @@ endpoints:
     description: Error log of a bike for a time range.
     authenticated: true
     baseUrl: https://bikehealth.production.vanmoof.cloud
-  headers:
-    Authorization: Bearer {YOUR_AUTH_TOKEN}
+  headers: 
+    Authorization: Bearer {AUTH0_ACCESS_TOKEN}
+    Api-Key: e94988cb-7efa-3ed7-9cff-84fbbd1ae4c9
+    Content-Type: application/json
   urlParameters:
     bikeId:
       name: bikeId
@@ -236,6 +247,42 @@ endpoints:
       Uploads a log read from the bike over BLE (R&D Login required)
     authenticated: true
     baseUrl: https://bikelogger.vanmoof.com
-  headers:
-    Authorization: Bearer {YOUR_AUTH_TOKEN}
+  headers: 
+    Authorization: Bearer {AUTH0_ACCESS_TOKEN}
+    Api-Key: e94988cb-7efa-3ed7-9cff-84fbbd1ae4c9
+    Content-Type: application/json
     X-Timezone-Offset: '{offset}'
+
+
+- httpMethods: [ "POST" ]
+  uri: v8/postStolenBikeLocation
+  metadata:
+    title: Post Stolen Bike Location
+    description: postStolenBikeLocationEndpoint. Reports where a stolen bike (by MAC) was seen.
+    authenticated: true
+    baseUrl: https://api.vanmoof-api.com
+  headers: 
+    Authorization: Bearer {AUTH0_ACCESS_TOKEN}
+    Api-Key: e94988cb-7efa-3ed7-9cff-84fbbd1ae4c9
+    Content-Type: application/json
+  bodyParameters:
+    macAddress:
+      name: macAddress
+      description: BLE MAC address of the stolen bike that was seen
+      type: string
+      required: true
+    latitude:
+      name: latitude
+      description: Latitude
+      type: number
+      required: true
+    longitude:
+      name: longitude
+      description: Longitude
+      type: number
+      required: true
+    timestamp:
+      name: timestamp
+      description: When it was seen
+      type: string
+      required: true
