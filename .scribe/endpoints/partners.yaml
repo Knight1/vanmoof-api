@@ -215,6 +215,40 @@ endpoints:
       type: string
       required: true
 
+- httpMethods: [ "POST" ]
+  uri: bikes/{bikeId}/modem_update
+  metadata:
+    title: Update Modem Device
+    description: Updates the cellular modem identifiers. USE: https://bikeapi.production.vanmoof.cloud
+    authenticated: true
+    baseUrl: https://bikeapi.production.vanmoof.cloud
+  headers: 
+    Authorization: Bearer {AUTH0_ACCESS_TOKEN}
+    Api-Key: e94988cb-7efa-3ed7-9cff-84fbbd1ae4c9
+    Content-Type: application/json
+  urlParameters:
+    bikeId:
+      name: bikeId
+      description: The bike ID.
+      type: string
+      required: true
+  bodyParameters:
+    iccid:
+      name: iccid
+      description: SIM ICCID.
+      type: string
+      required: true
+    imei:
+      name: imei
+      description: Modem IMEI.
+      type: string
+      required: true
+    imsi:
+      name: imsi
+      description: SIM IMSI.
+      type: string
+      required: true
+
 - httpMethods: [ "GET" ]
   uri: api/bike/{bikeId}/errors/timestamp
   metadata:
