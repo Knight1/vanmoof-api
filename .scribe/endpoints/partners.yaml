@@ -1,0 +1,8 @@
+name: Partner
+description: 'Endpoints used by a partner-shop mechanics (Auth0 login on partners.auth.vanmoof.com). 
+  Login is Auth0 (see the first entries). Requests to VanMoof services carry "Authorization: Bearer {Auth0 access token}". The v8 connectors (normal
+  and "backoffice") also send their own Api-Key e94988cb-7efa-3ed7-9cff-84fbbd1ae4c9. Partner permissions
+  come from the "groups" claim in the access token: fixie/r&d -> rd (unlocks settings, unlinkSmartmodule), fixie/partners -> partners.
+
+  '
+endpoints:
