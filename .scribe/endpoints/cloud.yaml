@@ -227,6 +227,41 @@ endpoints:
           total: 1
 
   - httpMethods: [ "GET" ]
+    uri: v1/bike-hunter/bikes
+    metadata:
+      title: Bike Hunter - Stolen Bikes
+      description: >
+        Lists the bikes being hunted (missing / stolen) for VanMoof's bike hunters, in the same item schema as v1/rider/bikes. 
+        USE https://biketracking.production.vanmoof.cloud (same service family as v1/rider/bikes).
+      authenticated: true
+    headers:
+      Authorization: Bearer {APPLICATION_JWT_TOKEN}
+    queryParameters:
+      include_bikes_without_location:
+        name: include_bikes_without_location
+        description: '"true" or "false".'
+        type: string
+        required: true
+    responses:
+      - status: 200
+        description: Success
+        content:
+          items:
+            - bikeId: "{bikeId}"
+              mainEcuSerial: "{serial}"
+              status:
+                name: "normal | abandoned | confirmed_missing"
+                createdAt: "{ISO8601}"
+              lastLocation:
+                latitude: 52.3676
+                longitude: 4.9041
+                uncertainty: 10
+                datetime: "{ISO8601}"
+                createdAt: "{ISO8601}"
+                updatedAt: "{ISO8601}"
+              locations: []
+
+  - httpMethods: [ "GET" ]
     uri: v2/states/{vehicle_id}
     metadata:
       title: Get Bike Tracking State
@@ -668,10 +703,29 @@ endpoints:
         description: The frame number of the vehicle.
         type: string
         required: true
+    queryParameters:
+      limit:
+        name: limit
+        description: Page size.
+        type: integer
+        required: false
+      page:
+        name: page
+        description: Page number.
+        type: integer
+        required: false
+      sort:
+        name: sort
+        description: ascending or descending (Swift enum Sort; the wire value is not verified).
+        type: string
+        required: false
     responses:
       - status: 200
         description: Success
         content:
+          total: 1
+          page: 1
+          limit: 10
           locations:
             - latitude: 52.3676
               longitude: 4.9041
@@ -693,10 +747,34 @@ endpoints:
         description: The frame number of the vehicle.
         type: string
         required: true
+    queryParameters:
+      limit:
+        name: limit
+        description: Page size.
+        type: integer
+        required: false
+      page:
+        name: page
+        description: Page number.
+        type: integer
+        required: false
+      sort:
+        name: sort
+        description: ascending or descending.
+        type: string
+        required: false
+      filters:
+        name: filters
+        description: 'Property filter on createdAt (Swift Filter {createdAt: PropertyFilter}). The exact encoding is not verified.'
+        type: string
+        required: false
     responses:
       - status: 200
         description: Success
         content:
+          total: 1
+          page: 1
+          limit: 10
           alarms:
             - level: "{level}"
               created_at: "2026-01-01T10:00:00.000000Z"
