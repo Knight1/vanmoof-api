@@ -2,7 +2,7 @@
 
 ## API Endpoints
 
-- ```https://my.vanmoof.com/api/v8``` *-> Old API Endpoint but still usable*
+- ```https://my.vanmoof.com/api/v8``` *-> Old API Endpoint offline*
 - ```https://api.vanmoof-api.com```
 - ```https://tenjin.vanmoof.com/api/v1```
 - ```https://m2m.vanmoof.com```
