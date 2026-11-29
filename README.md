@@ -17,25 +17,11 @@
 - ```https://biketracking.production.vanmoof.cloud```
 - ```https://biketracking.production.vanmoof.cloud/v2```
 - ```https://ahu1bmlh6eiku-ats.iot.eu-central-1.amazonaws.com``` *-> AWS IoT Core*
-- ```https://cognito-idp.eu-central-1.amazonaws.com/eu-central-1_vLjscxtcd``` *-> Cognito OIDC login (26.6)*
+- ```https://cognito-idp.eu-central-1.amazonaws.com/eu-central-1_vLjscxtcd``` *-> Cognito OIDC login*
 
 ### deprecated 
 
 ```v8/getBikeDataHash```, ```v8/getCustomerDataHash```, ```v8/getDevices```, ```v8/registrationToken```, ```biketracking v1/rider/bikes```.
-
-## Staging API
-```
-curl --location --request POST 'https://api-staging.vanmoof-api.com/v8/createCustomer' \
---header 'Api-Key: fcb38d47-f14b-30cf-843b-26283f6a5819' \
---data ''
-```
-
-```
-{
-    "error": "Your Api-Key is invalid for this operation. Please contact VanMoof.",
-    "message": "API key expired"
-}
-```
 
 ### Shodan / censys
 
