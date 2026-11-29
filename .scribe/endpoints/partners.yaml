@@ -172,7 +172,7 @@ endpoints:
   uri: ecus/{serial}
   metadata:
     title: Get Main ECU Info
-    description: Looks up a main ECU by its serial before a swap. USE: bikeapi.production.vanmoof.cloud
+    description: 'Looks up a main ECU by its serial before a swap. USE: bikeapi.production.vanmoof.cloud'
     authenticated: true
     baseUrl: https://bikeapi.production.vanmoof.cloud
   headers: 
@@ -190,7 +190,7 @@ endpoints:
   uri: bikes/{bikeId}/ecu_swap
   metadata:
     title: Main ECU Swap
-    description: Links a new main ECU to the bike. USE: bikeapi.production.vanmoof.cloud
+    description: 'Links a new main ECU to the bike. USE: bikeapi.production.vanmoof.cloud'
     authenticated: true
     baseUrl: https://bikeapi.production.vanmoof.cloud
   headers: 
@@ -219,7 +219,7 @@ endpoints:
   uri: bikes/{bikeId}/modem_update
   metadata:
     title: Update Modem Device
-    description: Updates the cellular modem identifiers. USE: bikeapi.production.vanmoof.cloud
+    description: 'Updates the cellular modem identifiers. USE: bikeapi.production.vanmoof.cloud'
     authenticated: true
     baseUrl: https://bikeapi.production.vanmoof.cloud
   headers: 
@@ -253,7 +253,7 @@ endpoints:
   uri: bikes/{bikeId}/sim_state
   metadata:
     title: Update Modem SIM State
-    description: Report the network registration state of the SIM. USE: bikeapi.production.vanmoof.cloud
+    description: 'Report the network registration state of the SIM. USE: bikeapi.production.vanmoof.cloud'
     authenticated: true
     baseUrl: https://bikeapi.production.vanmoof.cloud
   headers: 
@@ -282,7 +282,7 @@ endpoints:
   uri: api/bike/{bikeId}/errors/timestamp
   metadata:
     title: Get Bike Error History
-    description: Error log of a bike for a time range. USE: bikehealth.production.vanmoof.cloud
+    description: 'Error log of a bike for a time range. USE: bikehealth.production.vanmoof.cloud'
     authenticated: true
     baseUrl: https://bikehealth.production.vanmoof.cloud
   headers: 
