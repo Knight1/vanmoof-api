@@ -443,6 +443,60 @@ endpoints:
     description: Success
     content: "{\n  \"canonical\": { \"component\": \"main_ecu\" },\n  \"serial\": \"{serial}\",\n  \"compatibility\": [\"{model}\"]\n}\n"
 
+- httpMethods: [ "GET" ]
+  uri: v8/getDesiredSmartmoduleUpdateVersionInfo/{macAddress}
+  metadata:
+    title: Get Desired Smartmodule Update Info
+    description: ''
+    authenticated: true
+    baseUrl: https://api.vanmoof-api.com
+  headers: 
+    Authorization: Bearer {AUTH0_ACCESS_TOKEN}
+    Api-Key: e94988cb-7efa-3ed7-9cff-84fbbd1ae4c9
+    Content-Type: application/json
+  urlParameters:
+    macAddress:
+      name: macAddress
+      description: Smartmodule MAC address
+      type: string
+      required: true
+
+- httpMethods: [ "GET" ]
+  uri: v8/getDesiredSmartmoduleUpdateVersionFile/{macAddress}
+  metadata:
+    title: Get Desired Smartmodule Update File
+    description: ''
+    authenticated: true
+    baseUrl: https://api.vanmoof-api.com
+  headers: 
+    Authorization: Bearer {AUTH0_ACCESS_TOKEN}
+    Api-Key: e94988cb-7efa-3ed7-9cff-84fbbd1ae4c9
+    Content-Type: application/json
+  urlParameters:
+    macAddress:
+      name: macAddress
+      description: Smartmodule MAC address
+      type: string
+      required: true
+
+- httpMethods: [ "GET" ]
+  uri: v8/getLatestStableFirmwareVersion/{id}
+  metadata:
+    title: Get Latest Stable Firmware Version
+    description: ''
+    authenticated: true
+    baseUrl: https://api.vanmoof-api.com
+  headers: 
+    Authorization: Bearer {AUTH0_ACCESS_TOKEN}
+    Api-Key: e94988cb-7efa-3ed7-9cff-84fbbd1ae4c9
+    Content-Type: application/json
+  urlParameters:
+    id:
+      name: id
+      description: Bike / firmware id
+      type: string
+      required: true
+
 - httpMethods: [ "POST" ]
   uri: v8/unlinkSmartmodule
   metadata:
