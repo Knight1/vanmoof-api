@@ -398,6 +398,50 @@ endpoints:
     description: Success
     content: '{"error": false, "result": {"engravedFrameNumber": "{frame number}"}}'
 
+
+- httpMethods: [ "GET" ]
+  uri: v2/vehicles/{vehicleId}
+  metadata:
+    title: Get Vehicle (Passport v2)
+    description: 'USE: https://bikepassport.production.vanmoof.cloud'
+    authenticated: true
+    baseUrl: https://bikepassport.production.vanmoof.cloud
+  headers: 
+    Authorization: Bearer {AUTH0_ACCESS_TOKEN}
+    Api-Key: e94988cb-7efa-3ed7-9cff-84fbbd1ae4c9
+    Content-Type: application/json
+  urlParameters:
+    vehicleId:
+      name: vehicleId
+      description: The vehicle ID.
+      type: string
+      required: true
+  responses:
+  - status: 200
+    description: Success
+    content: '{"frameSerial": "{frame serial}"}'
+
+- httpMethods: [ "GET" ]
+  uri: v2/parts/{serial}
+  metadata:
+    title: Get Part (Passport v2)
+    description: 'Returns the part and the bike models it fits. USE: https://bikepassport.production.vanmoof.cloud'
+    authenticated: true
+    baseUrl: https://bikepassport.production.vanmoof.cloud
+  headers: 
+    Authorization: Bearer {AUTH0_ACCESS_TOKEN}
+    Api-Key: e94988cb-7efa-3ed7-9cff-84fbbd1ae4c9
+    Content-Type: application/json
+  urlParameters:
+    serial:
+      name: serial
+      description: Part serial.
+      type: string
+      required: true
+  responses:
+  - status: 200
+    description: Success
+    content: "{\n  \"canonical\": { \"component\": \"main_ecu\" },\n  \"serial\": \"{serial}\",\n  \"compatibility\": [\"{model}\"]\n}\n"
 - httpMethods: [ "POST" ]
   uri: v8/serviceSmartmoduleByMacAddress
   metadata:
