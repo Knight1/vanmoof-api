@@ -321,6 +321,52 @@ endpoints:
     Content-Type: application/json
     X-Timezone-Offset: '{offset}'
 
+- httpMethods: [ "GET" ]
+  uri: api/v1/serials/{serial}
+  metadata:
+    title: Decode Part Serial (Passport v1)
+    description: 'The server parses a part serial into its components. USE: https://api-bike-passport.vanmoof.com'
+    authenticated: true
+    baseUrl: https://api-bike-passport.vanmoof.com
+  headers: 
+    Authorization: Bearer {AUTH0_ACCESS_TOKEN}
+    Api-Key: e94988cb-7efa-3ed7-9cff-84fbbd1ae4c9
+    Content-Type: application/json
+  urlParameters:
+    serial:
+      name: serial
+      description: Part serial.
+      type: string
+      required: true
+  responses:
+  - status: 200
+    description: Success 
+    content: "{\n  \"error\": false,\n  \"result\": {\n    \"canonical\": \"{serial}\",\n    \"parts\": { \"fits\": \"\", \"component\": \"\"\
+      , \"supplier\": \"\", \"year\": \"\", \"month\": \"\", \"day\": \"\", \"unique\": \"\", \"special\": \"\", \"version\": \"\" },\n    \"\
+      interpreted\": { \"fits\": [\"\"], \"component\": \"main_ecu\", \"supplier\": \"\", \"year\": 0, \"month\": 0, \"day\": 0, \"unique\": 0,\
+      \ \"version\": \"\" }\n  }\n}\n"
+
+- httpMethods: [ "GET" ]
+  uri: api/v1/parts/bikes/{serial}
+  metadata:
+    title: Get Bikes For Part (Passport v1)
+    description: 'Which bike(s) a part is registered to. USE: https://api-bike-passport.vanmoof.com'
+    authenticated: true
+    baseUrl: https://api-bike-passport.vanmoof.com
+  headers: 
+    Authorization: Bearer {AUTH0_ACCESS_TOKEN}
+    Api-Key: e94988cb-7efa-3ed7-9cff-84fbbd1ae4c9
+    Content-Type: application/json
+  urlParameters:
+    serial:
+      name: serial
+      description: Part serial.
+      type: string
+      required: true
+  responses:
+  - status: 200
+    description: Success
+    content: '{"error": false, "result": {"engravedFrameNumber": "{frame number}"}}'
 
 - httpMethods: [ "POST" ]
   uri: v8/serviceSmartmoduleByMacAddress
