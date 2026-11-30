@@ -442,6 +442,53 @@ endpoints:
   - status: 200
     description: Success
     content: "{\n  \"canonical\": { \"component\": \"main_ecu\" },\n  \"serial\": \"{serial}\",\n  \"compatibility\": [\"{model}\"]\n}\n"
+
+- httpMethods: [ "POST" ]
+  uri: v8/unlinkSmartmodule
+  metadata:
+    title: Unlink Smartmodule (R&D only)
+    description: 'Requires r&d group membership'
+    authenticated: true
+    baseUrl: https://api.vanmoof-api.com
+  headers: 
+    Authorization: Bearer {AUTH0_ACCESS_TOKEN}
+    Api-Key: e94988cb-7efa-3ed7-9cff-84fbbd1ae4c9
+    Content-Type: application/json
+  bodyParameters:
+    macAddress:
+      name: macAddress
+      description: Smartmodule MAC address
+      type: string
+      required: true
+
+- httpMethods: [ "POST" ]
+  uri: v8/swapCartridges
+  metadata:
+    title: Swap Cartridges
+    description: '(force)swaps a cartridge'
+    authenticated: true
+    baseUrl: https://api.vanmoof-api.com
+  headers: 
+    Authorization: Bearer {AUTH0_ACCESS_TOKEN}
+    Api-Key: e94988cb-7efa-3ed7-9cff-84fbbd1ae4c9
+    Content-Type: application/json
+  bodyParameters:
+    id:
+      name: id
+      description: Bike ID (int)
+      type: string
+      required: true
+    macAddress:
+      name: macAddress
+      description: New cartridge MAC
+      type: string
+      required: true
+    forceSwap:
+      name: forceSwap
+      description: bool
+      type: string
+      required: true
+
 - httpMethods: [ "POST" ]
   uri: v8/serviceSmartmoduleByMacAddress
   metadata:
