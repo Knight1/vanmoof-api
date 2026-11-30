@@ -168,6 +168,36 @@ endpoints:
     description: Success
     content: "{\n  \"swapState\": \"ok | warning | blocked\",\n  \"reason\": \"{optional string}\"\n}\n"
 
+- httpMethods: [ "POST" ]
+  uri: parts/{bikeId}/part_swap
+  metadata:
+    title: Register Part Swap
+    description: 'Registers that a part was swapped on a bike. USE: https://bikeapi.production.vanmoof.cloud'
+    authenticated: true
+    baseUrl: https://bikeapi.production.vanmoof.cloud
+  headers: 
+    Authorization: Bearer {AUTH0_ACCESS_TOKEN}
+    Api-Key: e94988cb-7efa-3ed7-9cff-84fbbd1ae4c9
+    Content-Type: application/json
+  urlParameters:
+    bikeId:
+      name: bikeId
+      description: The bike ID.
+      type: string
+      required: true
+  bodyParameters:
+    part_type:
+      name: part_type
+      description: Part type, e.g. battery, brake_caliper, charger, eshifter, fork, frame, handlebar, handlebar_ecu, kicklock, light_front, light_rear,
+        main_ecu, motor_ecu, power_ecu, user_ecu, wheel_front, wheel_rear.
+      type: string
+      required: true
+    part_serial:
+      name: part_serial
+      description: Serial number of the new part.
+      type: string
+      required: true
+
 - httpMethods: [ "GET" ]
   uri: ecus/{serial}
   metadata:
