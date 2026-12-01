@@ -4,9 +4,11 @@ endpoints:
 - httpMethods: [ "GET" ]
   uri: findmybike/coords/{bike UUIDv4}
   metadata:
-    title: Get Bike Coordinates
-    description: Retrieve the latest known coordinates of a bike by its UUIDv4. This endpoint does not require authentication nor is it disabled after the bike is found. USE https://my.vanmoof.com
+    title: Get Bike Coordinates (removed)
+    description: Retrieve the latest known coordinates of a bike by its UUIDv4. This endpoint does not require authentication nor is it disabled after the bike is found.
     authenticated: false
+    custom:
+      baseUrl: https://my.vanmoof.com
   responses:
     - status: 200
       description: Success
