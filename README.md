@@ -29,6 +29,12 @@
 ### deprecated 
 
 ```v8/getBikeDataHash```, ```v8/getCustomerDataHash```, ```v8/getDevices```, ```v8/registrationToken```, ```biketracking v1/rider/bikes```.
+## Partners
+
+VanMoof's partner shops use a separate login and a few partner-only services next to the normal rider APIs
+(v8, vehicle registry, fima, bike tracking). The Scribe group *Partner* (```.scribe/endpoints/partners.yaml```) has every endpoint
+with parameters and responses. HTTP verbs that are marked *inferred* have not been confirmed live.
+
 
 ### Shodan / censys
 
