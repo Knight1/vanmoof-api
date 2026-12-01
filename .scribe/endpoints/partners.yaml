@@ -886,7 +886,6 @@ endpoints:
         }
       }
 
-
 - httpMethods: [ "POST" ]
   uri: v8/unlinkSmartmodule
   metadata:
@@ -1034,7 +1033,6 @@ endpoints:
           ]
         }
       }
-
 
 - httpMethods: [ "POST" ]
   uri: v8/serviceSmartmoduleByMacAddress
@@ -1238,3 +1236,578 @@ endpoints:
         }
       ]
 
+- httpMethods: [ "GET" ]
+  uri: v8/getBikeId
+  metadata:
+    title: Get Bike ID By Frame Number (removed)
+    description: ''
+    authenticated: true
+    baseUrl: https://api.vanmoof-api.com
+  headers: 
+    Authorization: Bearer {AUTH0_ACCESS_TOKEN}
+    Api-Key: e94988cb-7efa-3ed7-9cff-84fbbd1ae4c9
+    Content-Type: application/json
+  queryParameters:
+    framenumber:
+      name: framenumber
+      description: Frame number
+      type: string
+      required: true
+  responses:
+  - status: 200
+    description: "Success"
+    content: |
+      {
+        "bikeId": 12345
+      }
+  - status: 400
+    description: "Validation error (v8 error format)"
+    content: |
+      {
+        "error": "ValidationException",
+        "message": "Validation failed",
+        "violations": {
+          "{field}": [
+            "{reason}"
+          ]
+        }
+      }
+
+- httpMethods: [ "POST" ]
+  uri: v8/serviceThisBike
+  metadata:
+    title: Service This Bike (removed)
+    description: 'Gives the partner account service access to a bike by frame number.'
+    authenticated: true
+    baseUrl: https://api.vanmoof-api.com
+  headers: 
+    Authorization: Bearer {AUTH0_ACCESS_TOKEN}
+    Api-Key: e94988cb-7efa-3ed7-9cff-84fbbd1ae4c9
+    Content-Type: application/json
+  bodyParameters:
+    frameNumber:
+      name: frameNumber
+      description: Frame number
+      type: string
+      required: true
+  responses:
+  - status: 200
+    description: "Success. The bike is now in service for the partner account."
+    content: |
+      {
+        "data": {
+          "id": 12345,
+          "name": "{Bike Name}",
+          "frameNumber": "{Frame Number}",
+          "frameShape": "s | x | a | open | l",
+          "stolen": {
+            "isStolen": false,
+            "dateStolen": null,
+            "status": "not_stolen",
+            "latestLocation": null
+          },
+          "tripDistance": 0,
+          "pendingSmartmoduleMacAddress": null,
+          "macAddress": "{MAC}",
+          "mainEcuSerial": "{ECU Serial}",
+          "bikeId": "{Bike ID}",
+          "smartmoduleCurrentVersion": "{Version}",
+          "smartmoduleDesiredVersion": "{Version}",
+          "smartmoduleLatestStable": true,
+          "changeBackupCode": false,
+          "isTracking": false,
+          "highestAvailableSpeedLimit": null,
+          "messageAvailable": false,
+          "modelName": "{Model Name}",
+          "modelColor": {
+            "name": "{Color Name}",
+            "primary": "{Hex Color}",
+            "secondary": "{Hex Color}"
+          },
+          "manufacturer": "{Manufacturer}",
+          "controller": "{Controller}",
+          "eLock": true,
+          "speaker": true,
+          "bleProfile": "{BLE Profile}",
+          "customerRole": "owner | user | bike doctor | Test ride",
+          "permissions": [
+            "ADD_USER",
+            "REMOVE_USER",
+            "REPORT_FOUND",
+            "REPORT_STOLEN",
+            "SEND_STATISTICS",
+            "BACKUP_CODE",
+            "BIKE_NAME",
+            "VIEW_THEFT_CASES",
+            "FIRMWARE_UPDATES",
+            "ALARM_SETTINGS",
+            "COUNTRY_SETTINGS",
+            "LIGHTS",
+            "MOTOR_SUPPORT_LEVEL",
+            "UNLOCK",
+            "READ_VALUES",
+            "STOLEN_MODE",
+            "SWAP_SMARTMODULE"
+          ],
+          "key": {
+            "passcode": "{passcode}",
+            "encryptionKey": "{key}",
+            "userKeyId": 1
+          },
+          "isFactoryKey": false,
+          "links": {
+            "thumbnail": "{URL}"
+          },
+          "ownerName": "{Owner Name}"
+        }
+      }
+  - status: 400
+    description: "Validation error (v8 error format)"
+    content: |
+      {
+        "error": "ValidationException",
+        "message": "Validation failed",
+        "violations": {
+          "{field}": [
+            "{reason}"
+          ]
+        }
+      }
+
+- httpMethods: [ "POST" ]
+  uri: v8/serviceSmartModuleByMacAddress
+  metadata:
+    title: Service Smartmodule By MAC (removed)
+    description: 'Put a smartmodule (by MAC address) in service.'
+    authenticated: true
+    baseUrl: https://api.vanmoof-api.com
+  headers: 
+    Authorization: Bearer {AUTH0_ACCESS_TOKEN}
+    Api-Key: e94988cb-7efa-3ed7-9cff-84fbbd1ae4c9
+    Content-Type: application/json
+  bodyParameters:
+    macAddress:
+      name: macAddress
+      description: Smartmodule MAC address
+      type: string
+      required: true
+  responses:
+  - status: 200
+    description: "Success"
+    content: |
+      {
+        "data": {
+          "id": 12345,
+          "name": "{Bike Name}",
+          "frameNumber": "{Frame Number}",
+          "frameShape": "s | x | a | open | l",
+          "stolen": {
+            "isStolen": false,
+            "dateStolen": null,
+            "status": "not_stolen",
+            "latestLocation": null
+          },
+          "tripDistance": 0,
+          "pendingSmartmoduleMacAddress": null,
+          "macAddress": "{MAC}",
+          "mainEcuSerial": "{ECU Serial}",
+          "bikeId": "{Bike ID}",
+          "smartmoduleCurrentVersion": "{Version}",
+          "smartmoduleDesiredVersion": "{Version}",
+          "smartmoduleLatestStable": true,
+          "changeBackupCode": false,
+          "isTracking": false,
+          "highestAvailableSpeedLimit": null,
+          "messageAvailable": false,
+          "modelName": "{Model Name}",
+          "modelColor": {
+            "name": "{Color Name}",
+            "primary": "{Hex Color}",
+            "secondary": "{Hex Color}"
+          },
+          "manufacturer": "{Manufacturer}",
+          "controller": "{Controller}",
+          "eLock": true,
+          "speaker": true,
+          "bleProfile": "{BLE Profile}",
+          "customerRole": "owner | user | bike doctor | Test ride",
+          "permissions": [
+            "ADD_USER",
+            "REMOVE_USER",
+            "REPORT_FOUND",
+            "REPORT_STOLEN",
+            "SEND_STATISTICS",
+            "BACKUP_CODE",
+            "BIKE_NAME",
+            "VIEW_THEFT_CASES",
+            "FIRMWARE_UPDATES",
+            "ALARM_SETTINGS",
+            "COUNTRY_SETTINGS",
+            "LIGHTS",
+            "MOTOR_SUPPORT_LEVEL",
+            "UNLOCK",
+            "READ_VALUES",
+            "STOLEN_MODE",
+            "SWAP_SMARTMODULE"
+          ],
+          "key": {
+            "passcode": "{passcode}",
+            "encryptionKey": "{key}",
+            "userKeyId": 1
+          },
+          "isFactoryKey": false,
+          "links": {
+            "thumbnail": "{URL}"
+          },
+          "ownerName": "{Owner Name}"
+        }
+      }
+  - status: 400
+    description: "Validation error (v8 error format)"
+    content: |
+      {
+        "error": "ValidationException",
+        "message": "Validation failed",
+        "violations": {
+          "{field}": [
+            "{reason}"
+          ]
+        }
+      }
+
+- httpMethods: [ "POST" ]
+  uri: v8/serviceSmartModuleByEcuSerial
+  metadata:
+    title: Service Smartmodule By ECU Serial (removed)
+    description: 'Put a smartmodule in service by its main ECU serial. Parameter name "ecu-serial".'
+    authenticated: true
+    baseUrl: https://api.vanmoof-api.com
+  headers: 
+    Authorization: Bearer {AUTH0_ACCESS_TOKEN}
+    Api-Key: e94988cb-7efa-3ed7-9cff-84fbbd1ae4c9
+    Content-Type: application/json
+  bodyParameters:
+    ecu-serial:
+      name: ecu-serial
+      description: Main ECU serial
+      type: string
+      required: true
+  responses:
+  - status: 200
+    description: "Success"
+    content: |
+      {
+        "data": {
+          "id": 12345,
+          "name": "{Bike Name}",
+          "frameNumber": "{Frame Number}",
+          "frameShape": "s | x | a | open | l",
+          "stolen": {
+            "isStolen": false,
+            "dateStolen": null,
+            "status": "not_stolen",
+            "latestLocation": null
+          },
+          "tripDistance": 0,
+          "pendingSmartmoduleMacAddress": null,
+          "macAddress": "{MAC}",
+          "mainEcuSerial": "{ECU Serial}",
+          "bikeId": "{Bike ID}",
+          "smartmoduleCurrentVersion": "{Version}",
+          "smartmoduleDesiredVersion": "{Version}",
+          "smartmoduleLatestStable": true,
+          "changeBackupCode": false,
+          "isTracking": false,
+          "highestAvailableSpeedLimit": null,
+          "messageAvailable": false,
+          "modelName": "{Model Name}",
+          "modelColor": {
+            "name": "{Color Name}",
+            "primary": "{Hex Color}",
+            "secondary": "{Hex Color}"
+          },
+          "manufacturer": "{Manufacturer}",
+          "controller": "{Controller}",
+          "eLock": true,
+          "speaker": true,
+          "bleProfile": "{BLE Profile}",
+          "customerRole": "owner | user | bike doctor | Test ride",
+          "permissions": [
+            "ADD_USER",
+            "REMOVE_USER",
+            "REPORT_FOUND",
+            "REPORT_STOLEN",
+            "SEND_STATISTICS",
+            "BACKUP_CODE",
+            "BIKE_NAME",
+            "VIEW_THEFT_CASES",
+            "FIRMWARE_UPDATES",
+            "ALARM_SETTINGS",
+            "COUNTRY_SETTINGS",
+            "LIGHTS",
+            "MOTOR_SUPPORT_LEVEL",
+            "UNLOCK",
+            "READ_VALUES",
+            "STOLEN_MODE",
+            "SWAP_SMARTMODULE"
+          ],
+          "key": {
+            "passcode": "{passcode}",
+            "encryptionKey": "{key}",
+            "userKeyId": 1
+          },
+          "isFactoryKey": false,
+          "links": {
+            "thumbnail": "{URL}"
+          },
+          "ownerName": "{Owner Name}"
+        }
+      }
+  - status: 400
+    description: "Validation error (v8 error format)"
+    content: |
+      {
+        "error": "ValidationException",
+        "message": "Validation failed",
+        "violations": {
+          "{field}": [
+            "{reason}"
+          ]
+        }
+      }
+
+- httpMethods: [ "GET" ]
+  uri: v8/getBasicBikeData/{bikeId}
+  metadata:
+    title: Get Basic Bike Data (removed)
+    description: 'Bike data without the rider-specific parts.'
+    authenticated: true
+    baseUrl: https://api.vanmoof-api.com
+  headers: 
+    Authorization: Bearer {AUTH0_ACCESS_TOKEN}
+    Api-Key: e94988cb-7efa-3ed7-9cff-84fbbd1ae4c9
+    Content-Type: application/json
+  urlParameters:
+    bikeId:
+      name: bikeId
+      description: Bike ID
+      type: string
+      required: true
+  responses:
+  - status: 200
+    description: "Success"
+    content: |
+      {
+        "data": {
+          "id": 12345,
+          "name": "{Bike Name}",
+          "frameNumber": "{Frame Number}",
+          "frameShape": "s | x | a | open | l",
+          "stolen": {
+            "isStolen": false,
+            "dateStolen": null,
+            "status": "not_stolen",
+            "latestLocation": null
+          },
+          "tripDistance": 0,
+          "pendingSmartmoduleMacAddress": null,
+          "macAddress": "{MAC}",
+          "mainEcuSerial": "{ECU Serial}",
+          "bikeId": "{Bike ID}",
+          "smartmoduleCurrentVersion": "{Version}",
+          "smartmoduleDesiredVersion": "{Version}",
+          "smartmoduleLatestStable": true,
+          "changeBackupCode": false,
+          "isTracking": false,
+          "highestAvailableSpeedLimit": null,
+          "messageAvailable": false,
+          "modelName": "{Model Name}",
+          "modelColor": {
+            "name": "{Color Name}",
+            "primary": "{Hex Color}",
+            "secondary": "{Hex Color}"
+          },
+          "manufacturer": "{Manufacturer}",
+          "controller": "{Controller}",
+          "eLock": true,
+          "speaker": true,
+          "bleProfile": "{BLE Profile}",
+          "customerRole": "owner | user | bike doctor | Test ride",
+          "permissions": [
+            "ADD_USER",
+            "REMOVE_USER",
+            "REPORT_FOUND",
+            "REPORT_STOLEN",
+            "SEND_STATISTICS",
+            "BACKUP_CODE",
+            "BIKE_NAME",
+            "VIEW_THEFT_CASES",
+            "FIRMWARE_UPDATES",
+            "ALARM_SETTINGS",
+            "COUNTRY_SETTINGS",
+            "LIGHTS",
+            "MOTOR_SUPPORT_LEVEL",
+            "UNLOCK",
+            "READ_VALUES",
+            "STOLEN_MODE",
+            "SWAP_SMARTMODULE"
+          ],
+          "key": {
+            "passcode": "{passcode}",
+            "encryptionKey": "{key}",
+            "userKeyId": 1
+          },
+          "isFactoryKey": false,
+          "links": {
+            "thumbnail": "{URL}"
+          },
+          "ownerName": "{Owner Name}"
+        }
+      }
+  - status: 400
+    description: "Validation error (v8 error format)"
+    content: |
+      {
+        "error": "ValidationException",
+        "message": "Validation failed",
+        "violations": {
+          "{field}": [
+            "{reason}"
+          ]
+        }
+      }
+
+- httpMethods: [ "GET" ]
+  uri: v8/getSmartmoduleData/{macAddress}
+  metadata:
+    title: Get Smartmodule Data (removed)
+    description: 'Smartmodule records for a MAC address.'
+    authenticated: true
+    baseUrl: https://api.vanmoof-api.com
+  headers: 
+    Authorization: Bearer {AUTH0_ACCESS_TOKEN}
+    Api-Key: e94988cb-7efa-3ed7-9cff-84fbbd1ae4c9
+    Content-Type: application/json
+  urlParameters:
+    macAddress:
+      name: macAddress
+      description: Smartmodule MAC address
+      type: string
+      required: true
+  responses:
+  - status: 200
+    description: "Success (list of smartmodule records; a \"data\" wrapper is not verified)"
+    content: |
+      [
+        {
+          "macAddress": "{MAC}",
+          "smartmoduleCurrentVersion": "{Version}",
+          "smartmoduleDesiredVersion": "{Version}",
+          "changeBackupCode": false,
+          "isTracking": false,
+          "highestAvailableSpeedLimit": null,
+          "messageAvailable": false,
+          "manufacturer": "{Manufacturer}",
+          "controller": "{Controller}",
+          "updateMethod": "OAD | OAD (encrypted) | USB",
+          "eLock": true,
+          "gsmModule": "{GSM Module}",
+          "speaker": true,
+          "bleProfile": "{BLE Profile}",
+          "messagesViaBLE": "{BLE Version}",
+          "isFactoryKey": false
+        }
+      ]
+  - status: 400
+    description: "Validation error (v8 error format)"
+    content: |
+      {
+        "error": "ValidationException",
+        "message": "Validation failed",
+        "violations": {
+          "{field}": [
+            "{reason}"
+          ]
+        }
+      }
+
+- httpMethods: [ "POST" ]
+  uri: v8/manualUpdate/{macAddress}
+  metadata:
+    title: Manual Update (removed)
+    description: 'Uploads a file for a smartmodule (by MAC address) and gets raw bytes back. POST confirmed. The body is the file itself, sent as-is with the header "Content-Type: multipart/form-data" but WITHOUT a multipart boundary or form fields (the client does not wrap it). The response is binary, not JSON. Purpose not confirmed: most likely a manual smartmodule firmware/update step (the returned data would then be what is written to the bike). No screen in the partner tooling calls it, so it may be unused.'
+    authenticated: true
+    baseUrl: https://api.vanmoof-api.com
+  headers: 
+    Authorization: Bearer {AUTH0_ACCESS_TOKEN}
+    Api-Key: e94988cb-7efa-3ed7-9cff-84fbbd1ae4c9
+    Content-Type: multipart/form-data
+  urlParameters:
+    macAddress:
+      name: macAddress
+      description: Smartmodule MAC address
+      type: string
+      required: true
+  responses:
+  - status: 200
+    description: "Success. Raw binary body (returned to the caller as Data)."
+
+- httpMethods: [ "POST" ]
+  uri: v8/swapSmartmodule
+  metadata:
+    title: Swap Smartmodule (removed)
+    description: ''
+    authenticated: true
+    baseUrl: https://api.vanmoof-api.com
+  headers: 
+    Authorization: Bearer {AUTH0_ACCESS_TOKEN}
+    Api-Key: e94988cb-7efa-3ed7-9cff-84fbbd1ae4c9
+    Content-Type: application/json
+  responses:
+  - status: 200
+    description: "Response format not recovered yet"
+  - status: 400
+    description: "Validation error (v8 error format)"
+    content: |
+      {
+        "error": "ValidationException",
+        "message": "Validation failed",
+        "violations": {
+          "{field}": [
+            "{reason}"
+          ]
+        }
+      }
+
+- httpMethods: [ "POST" ]
+  uri: v8/resetBikeName/{bikeId}
+  metadata:
+    title: Reset Bike Name (removed)
+    description: ''
+    authenticated: true
+    baseUrl: https://api.vanmoof-api.com
+  headers: 
+    Authorization: Bearer {AUTH0_ACCESS_TOKEN}
+    Api-Key: e94988cb-7efa-3ed7-9cff-84fbbd1ae4c9
+    Content-Type: application/json
+  urlParameters:
+    bikeId:
+      name: bikeId
+      description: Bike ID
+      type: string
+      required: true
+  responses:
+  - status: 200
+    description: "Response format not recovered yet (probably {\"result\": true} like other v8 actions)"
+  - status: 400
+    description: "Validation error (v8 error format)"
+    content: |
+      {
+        "error": "ValidationException",
+        "message": "Validation failed",
+        "violations": {
+          "{field}": [
+            "{reason}"
+          ]
+        }
+      }
