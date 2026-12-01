@@ -1094,7 +1094,7 @@ endpoints:
   uri: v8/postStolenBikeLocation
   metadata:
     title: Post Stolen Bike Location
-    description: postStolenBikeLocationEndpoint. Reports where a stolen bike (by MAC) was seen.
+    description: Reports where a stolen bike (by MAC) was seen.
     authenticated: true
     baseUrl: https://api.vanmoof-api.com
   headers: 
@@ -1125,4 +1125,73 @@ endpoints:
   responses:
   - status: 200
     description: "Response format not recovered yet (probably {\"result\": true})"
+
+- httpMethods: [ "GET" ]
+  uri: api/articles
+  metadata:
+    title: Get Bike Health Articles
+    description: >
+      Help/diagnosis articles on the bike health service. The client always sends usertype (there is no "type" parameter);
+      several user types are joined with a comma. Not confirmed live: a bare /api/articles without usertype did not respond
+      as an existing endpoint.
+    authenticated: true
+    baseUrl: https://bikehealth.production.vanmoof.cloud
+  headers: 
+    Authorization: Bearer {AUTH0_ACCESS_TOKEN}
+  queryParameters:
+    usertype:
+      name: usertype
+      description: Comma-separated list of rider, bikedoctor (e.g. "rider,bikedoctor").
+      type: string
+      required: true
+  responses:
+  - status: 200
+    description: "Success"
+    content: |
+      {
+        "articles": [
+          {
+            "code": 0,
+            "contentType": "{type}",
+            "device": "{device}",
+            "userType": "rider | bikeDoctor",
+            "value": "{content}"
+          }
+        ]
+      }
+
+- httpMethods: [ "GET" ]
+  uri: articles/list/{folder}
+  metadata:
+    title: Get Freshdesk Articles
+    description: Freshdesk help articles of a folder. The host is not confirmed
+      (probably bike health).
+    authenticated: true
+    baseUrl: https://bikehealth.production.vanmoof.cloud
+  headers: 
+    Authorization: Bearer {AUTH0_ACCESS_TOKEN}
+    Api-Key: e94988cb-7efa-3ed7-9cff-84fbbd1ae4c9
+    Content-Type: application/json
+  urlParameters:
+    folder:
+      name: folder
+      description: Freshdesk folder id
+      type: string
+      required: true
+  responses:
+  - status: 200
+    description: "Success"
+    content: |
+      [
+        {
+          "id": 0,
+          "title": "{title}",
+          "description": "{description}",
+          "text": "{plain text}",
+          "filters": [
+            "{filter}"
+          ],
+          "html": "{html}"
+        }
+      ]
 
