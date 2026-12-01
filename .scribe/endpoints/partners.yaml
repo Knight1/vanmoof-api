@@ -68,9 +68,9 @@ endpoints:
     title: Partner Token Exchange / Refresh (Auth0)
     description: |
       Exchange the authorization code (grant_type=authorization_code with code_verifier), or refresh (grant_type=refresh_token).
-      USE: partners.auth.vanmoof.com
     authenticated: false
-    baseUrl: https://partners.auth.vanmoof.com
+    custom:
+      baseUrl: https://partners.auth.vanmoof.com
   headers:
     Content-Type: application/json
   bodyParameters:
@@ -113,12 +113,11 @@ endpoints:
 - httpMethods: [ "GET" ]
   uri: api/v2/users/{userId}
   metadata:
-    title: |
-      Get Current User (Auth0 Management API)
-      USE: partners.auth.vanmoof.com
-    description: 'USE: partners.auth.vanmoof.com'
+    title: Get Current User (Auth0 Management API)
+    description: ''
     authenticated: true
-    baseUrl: https://partners.auth.vanmoof.com
+    custom:
+      baseUrl: https://partners.auth.vanmoof.com
   headers:
     Authorization: Bearer {AUTH0_ACCESS_TOKEN}
   urlParameters:
@@ -166,9 +165,10 @@ endpoints:
   uri: v2/logout
   metadata:
     title: Partner Logout (Auth0)
-    description: 'USE: partners.auth.vanmoof.com'
+    description: ''
     authenticated: false
-    baseUrl: https://partners.auth.vanmoof.com
+    custom:
+      baseUrl: https://partners.auth.vanmoof.com
   headers: 
     Authorization: Bearer {AUTH0_ACCESS_TOKEN}
     Api-Key: e94988cb-7efa-3ed7-9cff-84fbbd1ae4c9
@@ -194,9 +194,10 @@ endpoints:
   uri: parts/{serial}/state
   metadata:
     title: Get Part State
-    description: 'USE: bikeapi.production.vanmoof.cloud'
+    description: ''
     authenticated: true
-    baseUrl: https://bikeapi.production.vanmoof.cloud
+    custom:
+      baseUrl: https://bikeapi.production.vanmoof.cloud
   headers: 
     Authorization: Bearer {AUTH0_ACCESS_TOKEN}
     Api-Key: e94988cb-7efa-3ed7-9cff-84fbbd1ae4c9
@@ -216,9 +217,10 @@ endpoints:
   uri: parts/{bikeId}/part_swap
   metadata:
     title: Register Part Swap
-    description: 'Registers that a part was swapped on a bike. USE: bikeapi.production.vanmoof.cloud'
+    description: 'Registers that a part was swapped on a bike.'
     authenticated: true
-    baseUrl: https://bikeapi.production.vanmoof.cloud
+    custom:
+      baseUrl: https://bikeapi.production.vanmoof.cloud
   headers: 
     Authorization: Bearer {AUTH0_ACCESS_TOKEN}
     Api-Key: e94988cb-7efa-3ed7-9cff-84fbbd1ae4c9
@@ -253,9 +255,10 @@ endpoints:
   uri: ecus/{serial}
   metadata:
     title: Get Main ECU Info
-    description: 'Looks up a main ECU by its serial before a swap. USE: bikeapi.production.vanmoof.cloud'
+    description: 'Looks up a main ECU by its serial before a swap.'
     authenticated: true
-    baseUrl: https://bikeapi.production.vanmoof.cloud
+    custom:
+      baseUrl: https://bikeapi.production.vanmoof.cloud
   headers: 
     Authorization: Bearer {AUTH0_ACCESS_TOKEN}
     Api-Key: e94988cb-7efa-3ed7-9cff-84fbbd1ae4c9
@@ -283,9 +286,10 @@ endpoints:
   uri: bikes/{bikeId}/ecu_swap
   metadata:
     title: Main ECU Swap
-    description: 'Links a new main ECU to the bike. USE: bikeapi.production.vanmoof.cloud'
+    description: 'Links a new main ECU to the bike.'
     authenticated: true
-    baseUrl: https://bikeapi.production.vanmoof.cloud
+    custom:
+      baseUrl: https://bikeapi.production.vanmoof.cloud
   headers: 
     Authorization: Bearer {AUTH0_ACCESS_TOKEN}
     Api-Key: e94988cb-7efa-3ed7-9cff-84fbbd1ae4c9
@@ -319,9 +323,10 @@ endpoints:
   uri: bikes/{bikeId}/modem_update
   metadata:
     title: Update Modem Device
-    description: 'Updates the cellular modem identifiers. USE: bikeapi.production.vanmoof.cloud'
+    description: 'Updates the cellular modem identifiers.'
     authenticated: true
-    baseUrl: https://bikeapi.production.vanmoof.cloud
+    custom:
+      baseUrl: https://bikeapi.production.vanmoof.cloud
   headers: 
     Authorization: Bearer {AUTH0_ACCESS_TOKEN}
     Api-Key: e94988cb-7efa-3ed7-9cff-84fbbd1ae4c9
@@ -360,9 +365,10 @@ endpoints:
   uri: bikes/{bikeId}/sim_state
   metadata:
     title: Update Modem SIM State
-    description: 'Report the network registration state of the SIM. USE: bikeapi.production.vanmoof.cloud'
+    description: 'Report the network registration state of the SIM.'
     authenticated: true
-    baseUrl: https://bikeapi.production.vanmoof.cloud
+    custom:
+      baseUrl: https://bikeapi.production.vanmoof.cloud
   headers: 
     Authorization: Bearer {AUTH0_ACCESS_TOKEN}
     Api-Key: e94988cb-7efa-3ed7-9cff-84fbbd1ae4c9
@@ -396,9 +402,10 @@ endpoints:
   uri: api/bike/{bikeId}/errors/timestamp
   metadata:
     title: Get Bike Error History
-    description: 'Error log of a bike for a time range. USE: bikehealth.production.vanmoof.cloud'
+    description: 'Error log of a bike for a time range.'
     authenticated: true
-    baseUrl: https://bikehealth.production.vanmoof.cloud
+    custom:
+      baseUrl: https://bikehealth.production.vanmoof.cloud
   headers: 
     Authorization: Bearer {AUTH0_ACCESS_TOKEN}
     Api-Key: e94988cb-7efa-3ed7-9cff-84fbbd1ae4c9
@@ -443,9 +450,9 @@ endpoints:
     title: Upload Bike Log
     description: |
       Uploads a log read from the bike over BLE (R&D Login required).
-      USE: bikelogger.vanmoof.com
     authenticated: true
-    baseUrl: https://bikelogger.vanmoof.com
+    custom:
+      baseUrl: https://bikelogger.vanmoof.com
   headers: 
     Authorization: Bearer {AUTH0_ACCESS_TOKEN}
     Api-Key: e94988cb-7efa-3ed7-9cff-84fbbd1ae4c9
@@ -472,9 +479,10 @@ endpoints:
   uri: api/v1/serials/{serial}
   metadata:
     title: Decode Part Serial (Passport v1)
-    description: 'The server parses a part serial into its components. USE: api-bike-passport.vanmoof.com'
+    description: 'The server parses a part serial into its components.'
     authenticated: true
-    baseUrl: https://api-bike-passport.vanmoof.com
+    custom:
+      baseUrl: https://api-bike-passport.vanmoof.com
   headers: 
     Authorization: Bearer {AUTH0_ACCESS_TOKEN}
     Api-Key: e94988cb-7efa-3ed7-9cff-84fbbd1ae4c9
@@ -497,9 +505,10 @@ endpoints:
   uri: api/v1/parts/bikes/{serial}
   metadata:
     title: Get Bikes For Part (Passport v1)
-    description: 'Which bike(s) a part is registered to. USE: api-bike-passport.vanmoof.com'
+    description: 'Which bike(s) a part is registered to.'
     authenticated: true
-    baseUrl: https://api-bike-passport.vanmoof.com
+    custom:
+      baseUrl: https://api-bike-passport.vanmoof.com
   headers: 
     Authorization: Bearer {AUTH0_ACCESS_TOKEN}
     Api-Key: e94988cb-7efa-3ed7-9cff-84fbbd1ae4c9
@@ -519,9 +528,10 @@ endpoints:
   uri: api/v1/parts/{partType}
   metadata:
     title: Create Bike Part (Passport v1)
-    description: 'Registers a part in the bike passport (a write to production data). To read a part api/v1/serials/{serial} or GET api/v1/parts/bikes/{serial}. USE: api-bike-passport.vanmoof.com'
+    description: 'Registers a part in the bike passport (a write to production data). To read a part api/v1/serials/{serial} or GET api/v1/parts/bikes/{serial}.'
     authenticated: true
-    baseUrl: https://api-bike-passport.vanmoof.com
+    custom:
+      baseUrl: https://api-bike-passport.vanmoof.com
   headers: 
     Authorization: Bearer {AUTH0_ACCESS_TOKEN}
     Api-Key: e94988cb-7efa-3ed7-9cff-84fbbd1ae4c9
@@ -566,9 +576,10 @@ endpoints:
   uri: v2/vehicles/{vehicleId}
   metadata:
     title: Get Vehicle (Passport v2)
-    description: 'USE: bikepassport.production.vanmoof.cloud'
+    description: ''
     authenticated: true
-    baseUrl: https://bikepassport.production.vanmoof.cloud
+    custom:
+      baseUrl: https://bikepassport.production.vanmoof.cloud
   headers: 
     Authorization: Bearer {AUTH0_ACCESS_TOKEN}
     Api-Key: e94988cb-7efa-3ed7-9cff-84fbbd1ae4c9
@@ -588,9 +599,10 @@ endpoints:
   uri: v2/parts/{serial}
   metadata:
     title: Get Part (Passport v2)
-    description: 'Returns the part and the bike models it fits. USE: bikepassport.production.vanmoof.cloud'
+    description: 'Returns the part and the bike models it fits.'
     authenticated: true
-    baseUrl: https://bikepassport.production.vanmoof.cloud
+    custom:
+      baseUrl: https://bikepassport.production.vanmoof.cloud
   headers: 
     Authorization: Bearer {AUTH0_ACCESS_TOKEN}
     Api-Key: e94988cb-7efa-3ed7-9cff-84fbbd1ae4c9
@@ -612,7 +624,8 @@ endpoints:
     title: Get Bike Data By MAC
     description: 'get bike data by MAC address'
     authenticated: true
-    baseUrl: https://api.vanmoof-api.com
+    custom:
+      baseUrl: https://api.vanmoof-api.com
   headers: 
     Authorization: Bearer {AUTH0_ACCESS_TOKEN}
     Api-Key: e94988cb-7efa-3ed7-9cff-84fbbd1ae4c9
@@ -713,7 +726,8 @@ endpoints:
     title: Get Bike Messages By MAC
     description: ''
     authenticated: true
-    baseUrl: https://api.vanmoof-api.com
+    custom:
+      baseUrl: https://api.vanmoof-api.com
   headers: 
     Authorization: Bearer {AUTH0_ACCESS_TOKEN}
     Api-Key: e94988cb-7efa-3ed7-9cff-84fbbd1ae4c9
@@ -744,7 +758,8 @@ endpoints:
     title: Post Bike Response By MAC
     description: ''
     authenticated: true
-    baseUrl: https://api.vanmoof-api.com
+    custom:
+      baseUrl: https://api.vanmoof-api.com
   headers: 
     Authorization: Bearer {AUTH0_ACCESS_TOKEN}
     Api-Key: e94988cb-7efa-3ed7-9cff-84fbbd1ae4c9
@@ -770,7 +785,8 @@ endpoints:
     title: Get Desired Smartmodule Update Info
     description: ''
     authenticated: true
-    baseUrl: https://api.vanmoof-api.com
+    custom:
+      baseUrl: https://api.vanmoof-api.com
   headers: 
     Authorization: Bearer {AUTH0_ACCESS_TOKEN}
     Api-Key: e94988cb-7efa-3ed7-9cff-84fbbd1ae4c9
@@ -816,7 +832,8 @@ endpoints:
     title: Get Desired Smartmodule Update File
     description: ''
     authenticated: true
-    baseUrl: https://api.vanmoof-api.com
+    custom:
+      baseUrl: https://api.vanmoof-api.com
   headers: 
     Authorization: Bearer {AUTH0_ACCESS_TOKEN}
     Api-Key: e94988cb-7efa-3ed7-9cff-84fbbd1ae4c9
@@ -849,7 +866,8 @@ endpoints:
     title: Get Latest Stable Firmware Version
     description: ''
     authenticated: true
-    baseUrl: https://api.vanmoof-api.com
+    custom:
+      baseUrl: https://api.vanmoof-api.com
   headers: 
     Authorization: Bearer {AUTH0_ACCESS_TOKEN}
     Api-Key: e94988cb-7efa-3ed7-9cff-84fbbd1ae4c9
@@ -892,7 +910,8 @@ endpoints:
     title: Unlink Smartmodule (R&D only)
     description: 'Requires r&d group membership'
     authenticated: true
-    baseUrl: https://api.vanmoof-api.com
+    custom:
+      baseUrl: https://api.vanmoof-api.com
   headers: 
     Authorization: Bearer {AUTH0_ACCESS_TOKEN}
     Api-Key: e94988cb-7efa-3ed7-9cff-84fbbd1ae4c9
@@ -929,7 +948,8 @@ endpoints:
     title: Swap Cartridges
     description: '(force)swaps a cartridge'
     authenticated: true
-    baseUrl: https://api.vanmoof-api.com
+    custom:
+      baseUrl: https://api.vanmoof-api.com
   headers: 
     Authorization: Bearer {AUTH0_ACCESS_TOKEN}
     Api-Key: e94988cb-7efa-3ed7-9cff-84fbbd1ae4c9
@@ -1040,7 +1060,8 @@ endpoints:
     title: Service Smartmodule
     description: ''
     authenticated: true
-    baseUrl: https://api.vanmoof-api.com
+    custom:
+      baseUrl: https://api.vanmoof-api.com
   headers: 
     Authorization: Bearer {AUTH0_ACCESS_TOKEN}
     Api-Key: e94988cb-7efa-3ed7-9cff-84fbbd1ae4c9
@@ -1141,7 +1162,8 @@ endpoints:
     title: Post Stolen Bike Location
     description: 'Reports where a stolen bike (by MAC) was seen.'
     authenticated: true
-    baseUrl: https://api.vanmoof-api.com
+    custom:
+      baseUrl: https://api.vanmoof-api.com
   headers: 
     Authorization: Bearer {AUTH0_ACCESS_TOKEN}
     Api-Key: e94988cb-7efa-3ed7-9cff-84fbbd1ae4c9
@@ -1175,9 +1197,10 @@ endpoints:
   uri: api/articles
   metadata:
     title: Get Bike Health Articles
-    description: 'Help/diagnosis articles on the bike health service. The client always sends usertype (there is no "type" parameter); several user types are joined with a comma. Not confirmed live: a bare /api/articles without usertype did not respond as an existing endpoint. USE: bikehealth.production.vanmoof.cloud'
+    description: 'Help/diagnosis articles on the bike health service. The client always sends usertype (there is no "type" parameter); several user types are joined with a comma. Not confirmed live: a bare /api/articles without usertype did not respond as an existing endpoint.'
     authenticated: true
-    baseUrl: https://bikehealth.production.vanmoof.cloud
+    custom:
+      baseUrl: https://bikehealth.production.vanmoof.cloud
   headers: 
     Authorization: Bearer {AUTH0_ACCESS_TOKEN}
   queryParameters:
@@ -1206,9 +1229,10 @@ endpoints:
   uri: articles/list/{folder}
   metadata:
     title: Get Freshdesk Articles
-    description: 'Freshdesk help articles of a folder. The host is not confirmed (probably bike health). USE: bikehealth.production.vanmoof.cloud'
+    description: 'Freshdesk help articles of a folder. The host is not confirmed (probably bike health).'
     authenticated: true
-    baseUrl: https://bikehealth.production.vanmoof.cloud
+    custom:
+      baseUrl: https://bikehealth.production.vanmoof.cloud
   headers: 
     Authorization: Bearer {AUTH0_ACCESS_TOKEN}
     Api-Key: e94988cb-7efa-3ed7-9cff-84fbbd1ae4c9
@@ -1242,7 +1266,8 @@ endpoints:
     title: Get Bike ID By Frame Number (removed)
     description: ''
     authenticated: true
-    baseUrl: https://api.vanmoof-api.com
+    custom:
+      baseUrl: https://api.vanmoof-api.com
   headers: 
     Authorization: Bearer {AUTH0_ACCESS_TOKEN}
     Api-Key: e94988cb-7efa-3ed7-9cff-84fbbd1ae4c9
@@ -1279,7 +1304,8 @@ endpoints:
     title: Service This Bike (removed)
     description: 'Gives the partner account service access to a bike by frame number.'
     authenticated: true
-    baseUrl: https://api.vanmoof-api.com
+    custom:
+      baseUrl: https://api.vanmoof-api.com
   headers: 
     Authorization: Bearer {AUTH0_ACCESS_TOKEN}
     Api-Key: e94988cb-7efa-3ed7-9cff-84fbbd1ae4c9
@@ -1380,7 +1406,8 @@ endpoints:
     title: Service Smartmodule By MAC (removed)
     description: 'Put a smartmodule (by MAC address) in service.'
     authenticated: true
-    baseUrl: https://api.vanmoof-api.com
+    custom:
+      baseUrl: https://api.vanmoof-api.com
   headers: 
     Authorization: Bearer {AUTH0_ACCESS_TOKEN}
     Api-Key: e94988cb-7efa-3ed7-9cff-84fbbd1ae4c9
@@ -1481,7 +1508,8 @@ endpoints:
     title: Service Smartmodule By ECU Serial (removed)
     description: 'Put a smartmodule in service by its main ECU serial. Parameter name "ecu-serial".'
     authenticated: true
-    baseUrl: https://api.vanmoof-api.com
+    custom:
+      baseUrl: https://api.vanmoof-api.com
   headers: 
     Authorization: Bearer {AUTH0_ACCESS_TOKEN}
     Api-Key: e94988cb-7efa-3ed7-9cff-84fbbd1ae4c9
@@ -1582,7 +1610,8 @@ endpoints:
     title: Get Basic Bike Data (removed)
     description: 'Bike data without the rider-specific parts.'
     authenticated: true
-    baseUrl: https://api.vanmoof-api.com
+    custom:
+      baseUrl: https://api.vanmoof-api.com
   headers: 
     Authorization: Bearer {AUTH0_ACCESS_TOKEN}
     Api-Key: e94988cb-7efa-3ed7-9cff-84fbbd1ae4c9
@@ -1683,7 +1712,8 @@ endpoints:
     title: Get Smartmodule Data (removed)
     description: 'Smartmodule records for a MAC address.'
     authenticated: true
-    baseUrl: https://api.vanmoof-api.com
+    custom:
+      baseUrl: https://api.vanmoof-api.com
   headers: 
     Authorization: Bearer {AUTH0_ACCESS_TOKEN}
     Api-Key: e94988cb-7efa-3ed7-9cff-84fbbd1ae4c9
@@ -1737,7 +1767,8 @@ endpoints:
     title: Manual Update (removed)
     description: 'Uploads a file for a smartmodule (by MAC address) and gets raw bytes back. POST confirmed. The body is the file itself, sent as-is with the header "Content-Type: multipart/form-data" but WITHOUT a multipart boundary or form fields (the client does not wrap it). The response is binary, not JSON. Purpose not confirmed: most likely a manual smartmodule firmware/update step (the returned data would then be what is written to the bike). No screen in the partner tooling calls it, so it may be unused.'
     authenticated: true
-    baseUrl: https://api.vanmoof-api.com
+    custom:
+      baseUrl: https://api.vanmoof-api.com
   headers: 
     Authorization: Bearer {AUTH0_ACCESS_TOKEN}
     Api-Key: e94988cb-7efa-3ed7-9cff-84fbbd1ae4c9
@@ -1758,7 +1789,8 @@ endpoints:
     title: Swap Smartmodule (removed)
     description: ''
     authenticated: true
-    baseUrl: https://api.vanmoof-api.com
+    custom:
+      baseUrl: https://api.vanmoof-api.com
   headers: 
     Authorization: Bearer {AUTH0_ACCESS_TOKEN}
     Api-Key: e94988cb-7efa-3ed7-9cff-84fbbd1ae4c9
@@ -1785,7 +1817,8 @@ endpoints:
     title: Reset Bike Name (removed)
     description: ''
     authenticated: true
-    baseUrl: https://api.vanmoof-api.com
+    custom:
+      baseUrl: https://api.vanmoof-api.com
   headers: 
     Authorization: Bearer {AUTH0_ACCESS_TOKEN}
     Api-Key: e94988cb-7efa-3ed7-9cff-84fbbd1ae4c9
