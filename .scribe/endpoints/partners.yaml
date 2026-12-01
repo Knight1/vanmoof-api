@@ -514,6 +514,40 @@ endpoints:
     description: Success
     content: '{"error": false, "result": {"engravedFrameNumber": "{frame number}"}}'
 
+- httpMethods: [ "POST" ]
+  uri: api/v1/parts/{partType}
+  metadata:
+    title: Create Bike Part (Passport v1)
+    description: 'Registers a part. The path segment is the plural part type: batteries, bottom-bracket-sensors,
+      brake-calipers, brake-levers-left, brake-levers-right, chargers, eshifters, forks, frames, handlebars, handlebar-ecus, hubs, kicklocks,
+      lights, main-ecus, motors, motor-ecus, powerbanks, power-ecus, user-ecus, wheels-front, wheels-rear. USE: https://api-bike-passport.vanmoof.com'
+    authenticated: true
+    baseUrl: https://api-bike-passport.vanmoof.com
+  headers: 
+    Authorization: Bearer {AUTH0_ACCESS_TOKEN}
+    Api-Key: e94988cb-7efa-3ed7-9cff-84fbbd1ae4c9
+    Content-Type: application/json
+  urlParameters:
+    partType:
+      name: partType
+      description: Plural part type segment, e.g. main-ecus.
+      type: string
+      required: true
+  responses:
+  - status: 200
+    description: "Success"
+    content: |
+      {
+        "error": false
+      }
+  - status: 400
+    description: "Error (passport error format)"
+    content: |
+      {
+        "error": true,
+        "errorCode": "{code}",
+        "errorMessage": "{message}"
+      }
 
 - httpMethods: [ "GET" ]
   uri: v2/vehicles/{vehicleId}
