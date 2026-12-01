@@ -444,6 +444,24 @@ endpoints:
     content: "{\n  \"canonical\": { \"component\": \"main_ecu\" },\n  \"serial\": \"{serial}\",\n  \"compatibility\": [\"{model}\"]\n}\n"
 
 - httpMethods: [ "GET" ]
+  uri: v8/getBikeMacData/{macAddress}
+  metadata:
+    title: Get Bike Data By MAC
+    description: getBikeData(macAddress:). Verb inferred.
+    authenticated: true
+    baseUrl: https://api.vanmoof-api.com
+  headers: 
+    Authorization: Bearer {AUTH0_ACCESS_TOKEN}
+    Api-Key: e94988cb-7efa-3ed7-9cff-84fbbd1ae4c9
+    Content-Type: application/json
+  urlParameters:
+    macAddress:
+      name: macAddress
+      description: Smartmodule MAC address
+      type: string
+      required: true
+
+- httpMethods: [ "GET" ]
   uri: v8/getBikeMacMessages/{macAddress}
   metadata:
     title: Get Bike Messages By MAC

@@ -17,7 +17,12 @@
 - ```https://biketracking.production.vanmoof.cloud```
 - ```https://biketracking.production.vanmoof.cloud/v2```
 - ```https://ahu1bmlh6eiku-ats.iot.eu-central-1.amazonaws.com``` *-> AWS IoT Core*
-- ```https://cognito-idp.eu-central-1.amazonaws.com/eu-central-1_vLjscxtcd``` *-> Cognito OIDC login (26.6)*
+*The following APIs are only used by partners (see [Partners](#partners))*
+- ```https://bikelogger.vanmoof.com/log``` / ```https://bikelogger.vanmoof.com/api``` *-> bike log upload*
+- ```https://bikehealth.production.vanmoof.cloud``` *-> bike error history, health articles*
+- ```https://api-bike-passport.vanmoof.com/api/v1``` *-> bike passport v1*
+- ```https://bikepassport.production.vanmoof.cloud/v2``` *-> bike passport v2*
+- ```https://partners.auth.vanmoof.com``` *-> Auth0 tenant for partner login*
 
 ### deprecated 
 
