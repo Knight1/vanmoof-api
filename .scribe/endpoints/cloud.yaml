@@ -5,8 +5,10 @@ endpoints:
     uri: subscriptions
     metadata:
       title: Get Subscriptions
-      description: Retrieve a list of subscriptions. USE https://subscription.production.vanmoof.cloud
+      description: Retrieve a list of subscriptions.
       authenticated: true
+      custom:
+        baseUrl: https://subscription.production.vanmoof.cloud
     headers:
       Authorization: Bearer {APPLICATION_JWT_TOKEN}
       Host: subscription.production.vanmoof.cloud
@@ -43,8 +45,10 @@ endpoints:
     uri: preferences
     metadata:
       title: Get Notification Preferences
-      description: Retrieve notification preferences for the user. USE https://notification.production.vanmoof.cloud
+      description: Retrieve notification preferences for the user.
       authenticated: true
+      custom:
+        baseUrl: https://notification.production.vanmoof.cloud
     headers:
       Authorization: Bearer {APPLICATION_JWT_TOKEN}
       Host: notification.production.vanmoof.cloud
@@ -86,8 +90,10 @@ endpoints:
     uri: external/vehicles/{vehicle_id}/accesses
     metadata:
       title: Get Vehicle Accesses
-      description: Retrieve access list for a specific vehicle, showing owners and guests. USE https://vehicleregistry.production.vanmoof.cloud
+      description: Retrieve access list for a specific vehicle, showing owners and guests.
       authenticated: true
+      custom:
+        baseUrl: https://vehicleregistry.production.vanmoof.cloud
     headers:
       Authorization: Bearer {APPLICATION_JWT_TOKEN}
       Host: vehicleregistry.production.vanmoof.cloud
@@ -119,8 +125,10 @@ endpoints:
     uri: external/riders/{uuid}/invitations
     metadata:
       title: Get Rider Invitations
-      description: Retrieve invitations for a specific rider. USE https://vehicleregistry.production.vanmoof.cloud
+      description: Retrieve invitations for a specific rider.
       authenticated: true
+      custom:
+        baseUrl: https://vehicleregistry.production.vanmoof.cloud
     headers:
       Authorization: Bearer {APPLICATION_JWT_TOKEN}
       Host: vehicleregistry.production.vanmoof.cloud
@@ -132,8 +140,10 @@ endpoints:
     uri: external/invitations
     metadata:
       title: Get External Invitations
-      description: Retrieve all external invitations. USE https://vehicleregistry.production.vanmoof.cloud
+      description: Retrieve all external invitations.
       authenticated: true
+      custom:
+        baseUrl: https://vehicleregistry.production.vanmoof.cloud
     headers:
       Authorization: Bearer {APPLICATION_JWT_TOKEN}
       Host: vehicleregistry.production.vanmoof.cloud
@@ -148,8 +158,10 @@ endpoints:
     uri: external/riders/{uuid}/vehicles
     metadata:
       title: Get Rider Vehicles
-      description: Retrieve vehicles associated with a specific rider. USE https://vehicleregistry.production.vanmoof.cloud
+      description: Retrieve vehicles associated with a specific rider.
       authenticated: true
+      custom:
+        baseUrl: https://vehicleregistry.production.vanmoof.cloud
     headers:
       Authorization: Bearer {APPLICATION_JWT_TOKEN}
       Host: vehicleregistry.production.vanmoof.cloud
@@ -167,9 +179,11 @@ endpoints:
     metadata:
       title: Bike Tracking
       description: >
-        Bike Tracking. USE https://biketracking.production.vanmoof.cloud
+        Bike Tracking.
         It is the same response as v1/bike-hunter/bikes. Deprecated: use the v2 states/locations/alarms endpoints.
       authenticated: true
+      custom:
+        baseUrl: https://biketracking.production.vanmoof.cloud
     headers:
       Authorization: Bearer {APPLICATION_JWT_TOKEN}
       Host: biketracking.production.vanmoof.cloud
@@ -201,8 +215,9 @@ endpoints:
       title: Bike Tracking Alarms (v1)
       description: >
         Deprecated. replaced by v2/alarms.
-        USE https://biketracking.production.vanmoof.cloud
       authenticated: true
+      custom:
+        baseUrl: https://biketracking.production.vanmoof.cloud
     headers:
       Authorization: Bearer {APPLICATION_JWT_TOKEN}
     urlParameters:
@@ -232,8 +247,10 @@ endpoints:
       title: Bike Hunter - Stolen Bikes
       description: >
         Lists the bikes being hunted (missing / stolen) for VanMoof's bike hunters, in the same item schema as v1/rider/bikes. 
-        USE https://biketracking.production.vanmoof.cloud (same service family as v1/rider/bikes).
+        Same service family as v1/rider/bikes.
       authenticated: true
+      custom:
+        baseUrl: https://biketracking.production.vanmoof.cloud
     headers:
       Authorization: Bearer {APPLICATION_JWT_TOKEN}
     queryParameters:
@@ -265,8 +282,10 @@ endpoints:
     uri: v2/states/{vehicle_id}
     metadata:
       title: Get Bike Tracking State
-      description: Retrieve the tracking state of a specific vehicle. USE https://biketracking.production.vanmoof.cloud
+      description: Retrieve the tracking state of a specific vehicle.
       authenticated: true
+      custom:
+        baseUrl: https://biketracking.production.vanmoof.cloud
     headers:
       Authorization: Bearer {APPLICATION_JWT_TOKEN}
       Host: biketracking.production.vanmoof.cloud
@@ -291,8 +310,10 @@ endpoints:
     uri: preferences
     metadata:
       title: Update Notification Preferences
-      description: Update the notification preferences for the user. USE https://notification.production.vanmoof.cloud
+      description: Update the notification preferences for the user.
       authenticated: true
+      custom:
+        baseUrl: https://notification.production.vanmoof.cloud
     headers:
       Authorization: Bearer {APPLICATION_JWT_TOKEN}
       Content-Type: application/json; charset=utf-8
@@ -342,8 +363,10 @@ endpoints:
     uri: channels
     metadata:
       title: Remove Notification Channel
-      description: Remove a notification channel for the user. USE https://notification.production.vanmoof.cloud
+      description: Remove a notification channel for the user.
       authenticated: true
+      custom:
+        baseUrl: https://notification.production.vanmoof.cloud
     headers:
       Authorization: Bearer {APPLICATION_JWT_TOKEN}
       Content-Type: application/json; charset=utf-8
@@ -365,8 +388,10 @@ endpoints:
     uri: channels
     metadata:
       title: Create Notification Channel
-      description: Create a new notification channel for the user. USE https://notification.production.vanmoof.cloud
+      description: Create a new notification channel for the user.
       authenticated: true
+      custom:
+        baseUrl: https://notification.production.vanmoof.cloud
     headers:
       Authorization: Bearer {APPLICATION_JWT_TOKEN}
       Content-Type: application/json; charset=utf-8
@@ -394,8 +419,9 @@ endpoints:
       title: Register Vehicle
       description: >
         Register a bike to the current rider using its frame number and validation code
-        USE https://vehicleregistry.production.vanmoof.cloud
       authenticated: true
+      custom:
+        baseUrl: https://vehicleregistry.production.vanmoof.cloud
     headers:
       Authorization: Bearer {APPLICATION_JWT_TOKEN}
       Content-Type: application/json; charset=utf-8
@@ -416,8 +442,10 @@ endpoints:
     uri: external/vehicles/{vehicle_id}
     metadata:
       title: Rename Vehicle
-      description: Change the name of a vehicle. USE https://vehicleregistry.production.vanmoof.cloud
+      description: Change the name of a vehicle.
       authenticated: true
+      custom:
+        baseUrl: https://vehicleregistry.production.vanmoof.cloud
     headers:
       Authorization: Bearer {APPLICATION_JWT_TOKEN}
       Content-Type: application/json; charset=utf-8
@@ -441,8 +469,10 @@ endpoints:
       title: Remove Vehicle From Rider
       description: >
         Remove a vehicle from the rider's account. The response returns the validation code and a
-        proof-of-ownership URL so the bike can be registered again. USE https://vehicleregistry.production.vanmoof.cloud
+        proof-of-ownership URL so the bike can be registered again.
       authenticated: true
+      custom:
+        baseUrl: https://vehicleregistry.production.vanmoof.cloud
     headers:
       Authorization: Bearer {APPLICATION_JWT_TOKEN}
       Host: vehicleregistry.production.vanmoof.cloud
@@ -471,8 +501,9 @@ endpoints:
       title: Create Workshop Access
       description: >
         Give a workshop (bike doctor) access to a vehicle.
-        USE https://vehicleregistry.production.vanmoof.cloud
       authenticated: true
+      custom:
+        baseUrl: https://vehicleregistry.production.vanmoof.cloud
     headers:
       Authorization: Bearer {APPLICATION_JWT_TOKEN}
       Content-Type: application/json; charset=utf-8
@@ -508,8 +539,10 @@ endpoints:
     uri: external/vehicles/{vehicle_id}/accesses
     metadata:
       title: Remove Vehicle Accesses By Role
-      description: Remove every access with the given role(s) from a vehicle, e.g. revoke workshop access. USE https://vehicleregistry.production.vanmoof.cloud
+      description: Remove every access with the given role(s) from a vehicle, e.g. revoke workshop access.
       authenticated: true
+      custom:
+        baseUrl: https://vehicleregistry.production.vanmoof.cloud
     headers:
       Authorization: Bearer {APPLICATION_JWT_TOKEN}
       Host: vehicleregistry.production.vanmoof.cloud
@@ -530,8 +563,10 @@ endpoints:
     uri: external/vehicles/{vehicle_id}/accesses/{rider_id}
     metadata:
       title: Update Rider Access Duration
-      description: Change when a rider's access to a vehicle expires. USE https://vehicleregistry.production.vanmoof.cloud
+      description: Change when a rider's access to a vehicle expires.
       authenticated: true
+      custom:
+        baseUrl: https://vehicleregistry.production.vanmoof.cloud
     headers:
       Authorization: Bearer {APPLICATION_JWT_TOKEN}
       Content-Type: application/json; charset=utf-8
@@ -558,8 +593,10 @@ endpoints:
     uri: external/vehicles/{vehicle_id}/accesses/{rider_id}
     metadata:
       title: Remove Rider Access
-      description: Remove a single rider's access to a vehicle. USE https://vehicleregistry.production.vanmoof.cloud
+      description: Remove a single rider's access to a vehicle.
       authenticated: true
+      custom:
+        baseUrl: https://vehicleregistry.production.vanmoof.cloud
     headers:
       Authorization: Bearer {APPLICATION_JWT_TOKEN}
       Host: vehicleregistry.production.vanmoof.cloud
@@ -581,8 +618,10 @@ endpoints:
       title: Create Bike Sharing Invitation (Vehicle Registry)
       description: >
         Invite someone to share a vehicle .
-        Replaces v8/createBikeSharingInvitation for SA5+ bikes. USE https://vehicleregistry.production.vanmoof.cloud
+        Replaces v8/createBikeSharingInvitation for SA5+ bikes.
       authenticated: true
+      custom:
+        baseUrl: https://vehicleregistry.production.vanmoof.cloud
     headers:
       Authorization: Bearer {APPLICATION_JWT_TOKEN}
       Content-Type: application/json; charset=utf-8
@@ -614,8 +653,10 @@ endpoints:
     uri: external/invitations/{invitation_hash}
     metadata:
       title: Accept or Decline Invitation
-      description: Accept or decline an incoming bike sharing invitation. USE https://vehicleregistry.production.vanmoof.cloud
+      description: Accept or decline an incoming bike sharing invitation.
       authenticated: true
+      custom:
+        baseUrl: https://vehicleregistry.production.vanmoof.cloud
     headers:
       Authorization: Bearer {APPLICATION_JWT_TOKEN}
       Content-Type: application/json; charset=utf-8
@@ -637,8 +678,10 @@ endpoints:
     uri: external/invitations/{invitation_hash}
     metadata:
       title: Revoke Invitation
-      description: Revoke a bike sharing invitation the rider sent. USE https://vehicleregistry.production.vanmoof.cloud
+      description: Revoke a bike sharing invitation the rider sent.
       authenticated: true
+      custom:
+        baseUrl: https://vehicleregistry.production.vanmoof.cloud
     headers:
       Authorization: Bearer {APPLICATION_JWT_TOKEN}
       Host: vehicleregistry.production.vanmoof.cloud
@@ -657,8 +700,10 @@ endpoints:
       description: >
         Change the tracking state of a vehicle. The app sends one of two bodies: {"missing": ...} to report
         the bike missing/found (VehicleMissingStatus), or {"location_tracking": ...} to switch location tracking
-        on/off (VehicleLocationTracking). Returns the new state. USE https://biketracking.production.vanmoof.cloud
+        on/off (VehicleLocationTracking). Returns the new state.
       authenticated: true
+      custom:
+        baseUrl: https://biketracking.production.vanmoof.cloud
     headers:
       Authorization: Bearer {APPLICATION_JWT_TOKEN}
       Content-Type: application/json; charset=utf-8
@@ -692,8 +737,10 @@ endpoints:
     uri: v2/locations/{vehicle_id}
     metadata:
       title: Get Bike Locations
-      description: Retrieve recent reported locations of a vehicle. USE https://biketracking.production.vanmoof.cloud
+      description: Retrieve recent reported locations of a vehicle.
       authenticated: true
+      custom:
+        baseUrl: https://biketracking.production.vanmoof.cloud
     headers:
       Authorization: Bearer {APPLICATION_JWT_TOKEN}
       Host: biketracking.production.vanmoof.cloud
@@ -736,8 +783,10 @@ endpoints:
     uri: v2/alarms/{vehicle_id}
     metadata:
       title: Get Bike Alarms
-      description: Retrieve recent alarm events of a vehicle. USE https://biketracking.production.vanmoof.cloud
+      description: Retrieve recent alarm events of a vehicle.
       authenticated: true
+      custom:
+        baseUrl: https://biketracking.production.vanmoof.cloud
     headers:
       Authorization: Bearer {APPLICATION_JWT_TOKEN}
       Host: biketracking.production.vanmoof.cloud
@@ -784,8 +833,10 @@ endpoints:
     uri: subscriptions/eligibility
     metadata:
       title: Get Subscription Eligibility
-      description: Check whether a vehicle can get a subscription or trial. USE https://subscription.production.vanmoof.cloud
+      description: Check whether a vehicle can get a subscription or trial.
       authenticated: true
+      custom:
+        baseUrl: https://subscription.production.vanmoof.cloud
     headers:
       Authorization: Bearer {APPLICATION_JWT_TOKEN}
       Host: subscription.production.vanmoof.cloud
@@ -807,8 +858,10 @@ endpoints:
     uri: subscriptions/preview
     metadata:
       title: Preview Subscription Activation
-      description: Show what an activation code would give before activating it. USE https://subscription.production.vanmoof.cloud
+      description: Show what an activation code would give before activating it.
       authenticated: true
+      custom:
+        baseUrl: https://subscription.production.vanmoof.cloud
     headers:
       Authorization: Bearer {APPLICATION_JWT_TOKEN}
       Host: subscription.production.vanmoof.cloud
@@ -831,8 +884,10 @@ endpoints:
     uri: subscriptions/activate
     metadata:
       title: Activate Subscription
-      description: Activate a subscription on a vehicle with an activation code. Both values are sent as query parameters. USE https://subscription.production.vanmoof.cloud
+      description: Activate a subscription on a vehicle with an activation code. Both values are sent as query parameters.
       authenticated: true
+      custom:
+        baseUrl: https://subscription.production.vanmoof.cloud
     headers:
       Authorization: Bearer {APPLICATION_JWT_TOKEN}
       Host: subscription.production.vanmoof.cloud
@@ -852,8 +907,10 @@ endpoints:
     uri: subscriptions/{id}/magic-link
     metadata:
       title: Get Subscription Magic Link
-      description: Get a one-time link to manage a subscription in the web checkout. USE https://subscription.production.vanmoof.cloud
+      description: Get a one-time link to manage a subscription in the web checkout.
       authenticated: true
+      custom:
+        baseUrl: https://subscription.production.vanmoof.cloud
     headers:
       Authorization: Bearer {APPLICATION_JWT_TOKEN}
       Host: subscription.production.vanmoof.cloud

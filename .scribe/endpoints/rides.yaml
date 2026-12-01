@@ -6,7 +6,9 @@ endpoints:
     metadata:
       title: Get Rider Preferences
       description: |
-        Retrieve rider preferences by rider UUID. The city field uses a format like "{COUNTRY CITY}" where COUNTRY is the international country code (e.g., DE for Germany) and CITY is the city code (e.g., FRA for Frankfurt am Main). Example: "DE FRA". USE https://tenjin.vanmoof.com/
+        Retrieve rider preferences by rider UUID. The city field uses a format like "{COUNTRY CITY}" where COUNTRY is the international country code (e.g., DE for Germany) and CITY is the city code (e.g., FRA for Frankfurt am Main). Example: "DE FRA".
+      custom:
+        baseUrl: https://tenjin.vanmoof.com
     headers:
       Api-Key: fcb38d47-f14b-30cf-843b-26283f6a5819
     responses:
@@ -20,8 +22,10 @@ endpoints:
     uri: api/v1/cities
     metadata:
       title: Get Cities
-      description: Retrieve a list of cities. USE https://tenjin.vanmoof.com
+      description: Retrieve a list of cities.
       authenticated: true
+      custom:
+        baseUrl: https://tenjin.vanmoof.com
     headers:
       Api-Key: fcb38d47-f14b-30cf-843b-26283f6a5819
       Authorization: Bearer {YOUR_AUTH_TOKEN}
@@ -48,8 +52,10 @@ endpoints:
       title: Update Rider Preferences
       description: >
         Update rider preferences. The app sends one of two bodies: {"recordRides": bool} (RecordRidesPreference)
-        or {"city": "{COUNTRY CITY}"} (CityPreference). USE https://tenjin.vanmoof.com
+        or {"city": "{COUNTRY CITY}"} (CityPreference).
       authenticated: true
+      custom:
+        baseUrl: https://tenjin.vanmoof.com
     headers:
       Api-Key: fcb38d47-f14b-30cf-843b-26283f6a5819
       Authorization: Bearer {YOUR_AUTH_TOKEN}
@@ -77,8 +83,10 @@ endpoints:
     uri: api/v1/riders/{riderID}/city
     metadata:
       title: Remove Rider City
-      description: Clear the rider's city preference. USE https://tenjin.vanmoof.com
+      description: Clear the rider's city preference.
       authenticated: true
+      custom:
+        baseUrl: https://tenjin.vanmoof.com
     headers:
       Api-Key: fcb38d47-f14b-30cf-843b-26283f6a5819
       Authorization: Bearer {YOUR_AUTH_TOKEN}
@@ -94,8 +102,10 @@ endpoints:
     uri: api/v1/riders/{riderID}
     metadata:
       title: Delete Rider
-      description: Delete the rider and their ride data from Tenjin. USE https://tenjin.vanmoof.com
+      description: Delete the rider and their ride data from Tenjin.
       authenticated: true
+      custom:
+        baseUrl: https://tenjin.vanmoof.com
     headers:
       Api-Key: fcb38d47-f14b-30cf-843b-26283f6a5819
       Authorization: Bearer {YOUR_AUTH_TOKEN}
@@ -113,8 +123,10 @@ endpoints:
       title: Register Rider Bikes
       description: >
         Tell Tenjin which bikes belong to the rider.
-        Each entry is a TenjinVehicle {vehicleID, controller}. USE https://tenjin.vanmoof.com
+        Each entry is a TenjinVehicle {vehicleID, controller}.
       authenticated: true
+      custom:
+        baseUrl: https://tenjin.vanmoof.com
     headers:
       Api-Key: fcb38d47-f14b-30cf-843b-26283f6a5819
       Authorization: Bearer {YOUR_AUTH_TOKEN}
@@ -139,8 +151,10 @@ endpoints:
       title: Upload Ride Events
       description: >
         Upload a batch of telemetry events recorded over BLE during rides.
-        Each field is a list of {date, ...} entries. Note the vendor Content-Type. USE https://tenjin.vanmoof.com
+        Each field is a list of {date, ...} entries. Note the vendor Content-Type.
       authenticated: true
+      custom:
+        baseUrl: https://tenjin.vanmoof.com
     headers:
       Api-Key: fcb38d47-f14b-30cf-843b-26283f6a5819
       Authorization: Bearer {YOUR_AUTH_TOKEN}
@@ -215,8 +229,9 @@ endpoints:
       title: Get Weekly Rides
       description: >
         Paged weekly ride overview with summary, week, world and city comparison.
-        USE https://tenjin.vanmoof.com
       authenticated: true
+      custom:
+        baseUrl: https://tenjin.vanmoof.com
     headers:
       Api-Key: fcb38d47-f14b-30cf-843b-26283f6a5819
       Authorization: Bearer {YOUR_AUTH_TOKEN}
@@ -265,8 +280,10 @@ endpoints:
     uri: api/v1/ride/{riderID}/{vehicleId}
     metadata:
       title: Get Ride
-      description: Retrieve a single ride with speed and battery series. USE https://tenjin.vanmoof.com
+      description: Retrieve a single ride with speed and battery series.
       authenticated: true
+      custom:
+        baseUrl: https://tenjin.vanmoof.com
     headers:
       Api-Key: fcb38d47-f14b-30cf-843b-26283f6a5819
       Authorization: Bearer {YOUR_AUTH_TOKEN}
@@ -308,8 +325,10 @@ endpoints:
     uri: api/v1/ride/{riderID}/{vehicleId}
     metadata:
       title: Delete Ride
-      description: Delete a single ride, with a reason. USE https://tenjin.vanmoof.com
+      description: Delete a single ride, with a reason.
       authenticated: true
+      custom:
+        baseUrl: https://tenjin.vanmoof.com
     headers:
       Api-Key: fcb38d47-f14b-30cf-843b-26283f6a5819
       Authorization: Bearer {YOUR_AUTH_TOKEN}
@@ -341,8 +360,10 @@ endpoints:
     uri: api/v1/rides/{riderID}/{vehicleId}/merge
     metadata:
       title: Merge Rides
-      description: Merge several rides into one. The ride IDs are passed as repeated id query parameters. USE https://tenjin.vanmoof.com
+      description: Merge several rides into one. The ride IDs are passed as repeated id query parameters.
       authenticated: true
+      custom:
+        baseUrl: https://tenjin.vanmoof.com
     headers:
       Api-Key: fcb38d47-f14b-30cf-843b-26283f6a5819
       Authorization: Bearer {YOUR_AUTH_TOKEN}
@@ -369,8 +390,10 @@ endpoints:
     uri: api/v1/images/{bikeModel}
     metadata:
       title: Get Bike Image
-      description: Retrieve image URLs for a bike model in several sizes. USE https://tenjin.vanmoof.com
+      description: Retrieve image URLs for a bike model in several sizes.
       authenticated: true
+      custom:
+        baseUrl: https://tenjin.vanmoof.com
     headers:
       Api-Key: fcb38d47-f14b-30cf-843b-26283f6a5819
       Authorization: Bearer {YOUR_AUTH_TOKEN}

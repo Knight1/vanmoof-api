@@ -5,8 +5,10 @@ endpoints:
     uri: v1/firmwares/last
     metadata:
       title: Get Latest Firmware (SA5+)
-      description: Retrieve the latest firmware version and release notes for SA5 and later Bikes. USE https://fima.production.vanmoof.cloud
+      description: Retrieve the latest firmware version and release notes for SA5 and later Bikes.
       authenticated: true
+      custom:
+        baseUrl: https://fima.production.vanmoof.cloud
     headers:
       Authorization: Bearer {APPLICATION_JWT_TOKEN}
     responses:
@@ -30,12 +32,10 @@ endpoints:
     metadata:
       title: Get Firmware Delta (SA5+)
       description: >
-        Retrieve the download location of the delta image that upgrades a bike from
-        currentVersion to desiredVersion. USE https://fima.production.vanmoof.cloud
-        The returned url is a pre-signed AWS S3 GET (SigV4, eu-central-1, X-Amz-Expires=600)
-        on bucket firmware-management-files-20221007093507053400000001, key
-        delta/{desiredVersion}/{currentVersion}.
+        Retrieve the download location of the delta image that upgrades a bike from currentVersion to desiredVersion. The returned url is a pre-signed AWS S3 GET (SigV4, eu-central-1, X-Amz-Expires=600) on bucket firmware-management-files-20221007093507053400000001, key delta/{desiredVersion}/{currentVersion}.
       authenticated: true
+      custom:
+        baseUrl: https://fima.production.vanmoof.cloud
     headers:
       Authorization: Bearer {APPLICATION_JWT_TOKEN}
     urlParameters:
@@ -71,8 +71,9 @@ endpoints:
       description: >
         Ask which firmware the given vehicle should install next, based on its current version.
         Unlike v1, the response carries the download url directly.
-        USE https://firmwaremanagement.production.vanmoof.cloud
       authenticated: true
+      custom:
+        baseUrl: https://firmwaremanagement.production.vanmoof.cloud
     headers:
       Authorization: Bearer {APPLICATION_JWT_TOKEN}
     urlParameters:
@@ -103,8 +104,9 @@ endpoints:
       title: Report Firmware Update Status (v3)
       description: >
         Report the result of a firmware update back to the server after flashing.
-        USE https://firmwaremanagement.production.vanmoof.cloud
       authenticated: true
+      custom:
+        baseUrl: https://firmwaremanagement.production.vanmoof.cloud
     headers:
       Authorization: Bearer {APPLICATION_JWT_TOKEN}
       Content-Type: application/json; charset=utf-8
