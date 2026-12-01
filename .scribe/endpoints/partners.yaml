@@ -116,7 +116,7 @@ endpoints:
     title: |
       Get Current User (Auth0 Management API)
       USE: partners.auth.vanmoof.com
-    description: ''
+    description: 'USE: partners.auth.vanmoof.com'
     authenticated: true
     baseUrl: https://partners.auth.vanmoof.com
   headers:
@@ -216,7 +216,7 @@ endpoints:
   uri: parts/{bikeId}/part_swap
   metadata:
     title: Register Part Swap
-    description: 'Registers that a part was swapped on a bike. USE: https://bikeapi.production.vanmoof.cloud'
+    description: 'Registers that a part was swapped on a bike. USE: bikeapi.production.vanmoof.cloud'
     authenticated: true
     baseUrl: https://bikeapi.production.vanmoof.cloud
   headers: 
@@ -442,7 +442,8 @@ endpoints:
   metadata:
     title: Upload Bike Log
     description: |
-      Uploads a log read from the bike over BLE (R&D Login required). USE: bikelogger.vanmoof.com
+      Uploads a log read from the bike over BLE (R&D Login required).
+      USE: bikelogger.vanmoof.com
     authenticated: true
     baseUrl: https://bikelogger.vanmoof.com
   headers: 
@@ -471,7 +472,7 @@ endpoints:
   uri: api/v1/serials/{serial}
   metadata:
     title: Decode Part Serial (Passport v1)
-    description: 'The server parses a part serial into its components. USE: https://api-bike-passport.vanmoof.com'
+    description: 'The server parses a part serial into its components. USE: api-bike-passport.vanmoof.com'
     authenticated: true
     baseUrl: https://api-bike-passport.vanmoof.com
   headers: 
@@ -496,7 +497,7 @@ endpoints:
   uri: api/v1/parts/bikes/{serial}
   metadata:
     title: Get Bikes For Part (Passport v1)
-    description: 'Which bike(s) a part is registered to. USE: https://api-bike-passport.vanmoof.com'
+    description: 'Which bike(s) a part is registered to. USE: api-bike-passport.vanmoof.com'
     authenticated: true
     baseUrl: https://api-bike-passport.vanmoof.com
   headers: 
@@ -518,9 +519,7 @@ endpoints:
   uri: api/v1/parts/{partType}
   metadata:
     title: Create Bike Part (Passport v1)
-    description: >
-      'Registers a part in the bike passport (a write to production data). To read a part use GET api/v1/serials/{serial} or GET api/v1/parts/bikes/{serial}.
-      USE: https://api-bike-passport.vanmoof.com'
+    description: 'Registers a part in the bike passport (a write to production data). To read a part api/v1/serials/{serial} or GET api/v1/parts/bikes/{serial}. USE: api-bike-passport.vanmoof.com'
     authenticated: true
     baseUrl: https://api-bike-passport.vanmoof.com
   headers: 
@@ -567,7 +566,7 @@ endpoints:
   uri: v2/vehicles/{vehicleId}
   metadata:
     title: Get Vehicle (Passport v2)
-    description: 'USE: https://bikepassport.production.vanmoof.cloud'
+    description: 'USE: bikepassport.production.vanmoof.cloud'
     authenticated: true
     baseUrl: https://bikepassport.production.vanmoof.cloud
   headers: 
@@ -589,7 +588,7 @@ endpoints:
   uri: v2/parts/{serial}
   metadata:
     title: Get Part (Passport v2)
-    description: 'Returns the part and the bike models it fits. USE: https://bikepassport.production.vanmoof.cloud'
+    description: 'Returns the part and the bike models it fits. USE: bikepassport.production.vanmoof.cloud'
     authenticated: true
     baseUrl: https://bikepassport.production.vanmoof.cloud
   headers: 
@@ -1142,7 +1141,7 @@ endpoints:
   uri: v8/postStolenBikeLocation
   metadata:
     title: Post Stolen Bike Location
-    description: Reports where a stolen bike (by MAC) was seen.
+    description: 'Reports where a stolen bike (by MAC) was seen.'
     authenticated: true
     baseUrl: https://api.vanmoof-api.com
   headers: 
@@ -1178,10 +1177,7 @@ endpoints:
   uri: api/articles
   metadata:
     title: Get Bike Health Articles
-    description: >
-      Help/diagnosis articles on the bike health service. The client always sends usertype (there is no "type" parameter);
-      several user types are joined with a comma. Not confirmed live: a bare /api/articles without usertype did not respond
-      as an existing endpoint.
+    description: 'Help/diagnosis articles on the bike health service. The client always sends usertype (there is no "type" parameter); several user types are joined with a comma. Not confirmed live: a bare /api/articles without usertype did not respond as an existing endpoint. USE: bikehealth.production.vanmoof.cloud'
     authenticated: true
     baseUrl: https://bikehealth.production.vanmoof.cloud
   headers: 
@@ -1212,8 +1208,7 @@ endpoints:
   uri: articles/list/{folder}
   metadata:
     title: Get Freshdesk Articles
-    description: Freshdesk help articles of a folder. The host is not confirmed
-      (probably bike health).
+    description: 'Freshdesk help articles of a folder. The host is not confirmed (probably bike health). USE: bikehealth.production.vanmoof.cloud'
     authenticated: true
     baseUrl: https://bikehealth.production.vanmoof.cloud
   headers: 

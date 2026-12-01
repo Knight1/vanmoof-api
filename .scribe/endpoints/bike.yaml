@@ -1034,7 +1034,7 @@ endpoints:
     uri: bikes/{frameNumber}/create_certificate
     metadata:
       title: Create Certificate
-      description: 'Create a certificate for a bike using its Bike ID. Ratelimited at 100 requests per 15 seconds. USE: https://bikeapi.production.vanmoof.cloud'
+      description: 'Create a certificate for a bike using its Bike ID. Ratelimited at 100 requests per 15 seconds. USE: bikeapi.production.vanmoof.cloud'
       authenticated: true
       baseUrl: https://bikeapi.production.vanmoof.cloud
     headers:
@@ -1084,8 +1084,7 @@ endpoints:
     uri: bikes/{bike_id}
     metadata:
       title: Get Bike Info
-      description: >
-        'Last known state of the bike as reported to the cloud. USE: https://bikeapi.production.vanmoof.cloud'
+      description: 'Last known state of the bike as reported to the cloud. USE: bikeapi.production.vanmoof.cloud'
       authenticated: true
       baseUrl: https://bikeapi.production.vanmoof.cloud
     headers:
@@ -1113,8 +1112,7 @@ endpoints:
     uri: bikes/{vehicle_id}/remote-command/locate
     metadata:
       title: Remote Locate Bike
-      description: >
-        'Make the bike flash its lights or play a sound remotely, over the bike's cellular connection. USE: https://bikeapi.production.vanmoof.cloud'
+      description: 'Make the bike flash its lights or play a sound remotely, over the bike''s cellular connection. USE: bikeapi.production.vanmoof.cloud'
       authenticated: true
       baseUrl: https://bikeapi.production.vanmoof.cloud
     headers:
@@ -1140,8 +1138,7 @@ endpoints:
     uri: bikes/{bike_id}/remote-command/track
     metadata:
       title: Remote Track Bike
-      description: >
-        'Ask the bike to report its location now, over the bike's cellular connection. USE: https://bikeapi.production.vanmoof.cloud'
+      description: 'Ask the bike to report its location now, over the bike''s cellular connection. USE: bikeapi.production.vanmoof.cloud'
       authenticated: true
       baseUrl: https://bikeapi.production.vanmoof.cloud
     headers:
@@ -1161,8 +1158,7 @@ endpoints:
     uri: bikes/{bike_id}/secure-message/status
     metadata:
       title: Get Secure Message Status
-      description: >
-        'Check whether the cloud has signed messages queued for the bike. USE: https://bikeapi.production.vanmoof.cloud'
+      description: 'Check whether the cloud has signed messages queued for the bike. USE: bikeapi.production.vanmoof.cloud'
       authenticated: true
       baseUrl: https://bikeapi.production.vanmoof.cloud
     headers:
@@ -1186,9 +1182,7 @@ endpoints:
     uri: bikes/{bike_id}/secure-message/next
     metadata:
       title: Get Next Secure Message
-      description: >
-        'Fetch the next queued signed message for the bike. The app passes the challenge it read from
-        the bike over BLE, and relays the returned message back to the bike. USE: https://bikeapi.production.vanmoof.cloud'
+      description: 'Fetch the next queued signed message for the bike. The app passes the challenge it read from the bike over BLE, and relays the returned message back to the bike. USE: bikeapi.production.vanmoof.cloud'
       authenticated: true
       baseUrl: https://bikeapi.production.vanmoof.cloud
     headers:
@@ -1215,8 +1209,7 @@ endpoints:
     uri: bikes/{bike_id}/secure-message/animation-colors
     metadata:
       title: Create Animation Colors Message
-      description: >
-        'Have the cloud sign a message that sets the bike's animation colour theme. USE: https://bikeapi.production.vanmoof.cloud'
+      description: 'Have the cloud sign a message that sets the bike''s animation colour theme. USE: bikeapi.production.vanmoof.cloud'
       authenticated: true
       baseUrl: https://bikeapi.production.vanmoof.cloud
     headers:
@@ -1248,9 +1241,7 @@ endpoints:
     uri: bikes/{bike_id}/secure-message/motor-config
     metadata:
       title: Create Motor Config Message
-      description: >
-        'Have the cloud sign a message that changes the motor configuration. Only mode-25 and mode-32 are known yet.
-        Fixie calls this same endpoint for its speed-limit setting. USE: https://bikeapi.production.vanmoof.cloud'
+      description: 'Have the cloud sign a message that changes the motor configuration. Only mode-25 and mode-32 are known yet. Fixie calls this same endpoint for its speed-limit setting. USE: bikeapi.production.vanmoof.cloud'
       authenticated: true
       baseUrl: https://bikeapi.production.vanmoof.cloud
     headers:
@@ -1282,8 +1273,7 @@ endpoints:
     uri: v8/getStolenBikes
     metadata:
       title: Get Stolen Bikes (removed)
-      description: Community hunting. Returns the BLE MAC addresses of stolen bikes, so
-        a phone that sees one nearby can report it with postStolenBikeLocation.'
+      description: 'Community hunting. Returns the BLE MAC addresses of stolen bikes, so a phone that sees one nearby can report it with postStolenBikeLocation.'
       authenticated: true
       baseUrl: https://api.vanmoof-api.com
     headers: 
