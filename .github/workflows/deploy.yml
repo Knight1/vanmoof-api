@@ -6,11 +6,13 @@ on:
     paths:
       - '.scribe/**'
       - 'scribe.php'
+      - 'views/**'
   pull_request:
     branches: [ main ]
     paths:
       - '.scribe/**'
       - 'scribe.php'
+      - 'views/**'
   workflow_dispatch:
 
 permissions:
@@ -40,6 +42,8 @@ jobs:
           composer require knuckleswtf/scribe --dev
           cp ../scribe.php config/scribe.php
           cp -r ../.scribe .scribe
+          mkdir -p resources/views/vendor/scribe
+          cp -r ../views/. resources/views/vendor/scribe/
 
       - name: Generate HTML
         run: |

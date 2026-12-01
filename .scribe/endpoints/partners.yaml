@@ -12,9 +12,9 @@ endpoints:
     title: Partner Login (Auth0 authorize)
     description: |
       Auth0 Universal Login (WebAuth, Authorization Code + PKCE). Default scope "openid profile email", plus "offline_access read:current_user".
-      USE: partners.auth.vanmoof.com
     authenticated: false
-    baseUrl: https://partners.auth.vanmoof.com
+    custom:
+      baseUrl: https://partners.auth.vanmoof.com
   queryParameters:
     client_id:
       name: client_id

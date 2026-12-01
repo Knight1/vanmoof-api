@@ -1,3 +1,4 @@
 *.php
+!views/**/*.blade.php
 *.phar
 temp_app/
