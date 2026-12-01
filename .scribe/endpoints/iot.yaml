@@ -6,15 +6,15 @@ endpoints:
     metadata:
       title: Publish Bike Telemetry
       description: >
-        'Publish a telemetry message for a bike through the AWS IoT Core HTTPS publish API, using a Basic Ingest
+        Publish a telemetry message for a bike through the AWS IoT Core HTTPS publish API, using a Basic Ingest
         topic ($aws/rules/telemetry/...), so the message goes straight to the IoT rule named "telemetry".
         The app always appends ?qos=1 and sends the frame number both in the path and as a bikeId header.
         The body is passed as a raw request body (not a serialized model). Authentication goes through the AWS IoT
         custom authorizer "application-token": set x-amz-customauthorizer-name: application-token plus
         the application JWT (or the Cognito access token for Cognito users) as a Bearer token.
-        USE: https://ahu1bmlh6eiku-ats.iot.eu-central-1.amazonaws.com'
       authenticated: true
-      baseUrl: https://ahu1bmlh6eiku-ats.iot.eu-central-1.amazonaws.com
+      custom:
+        baseUrl: https://ahu1bmlh6eiku-ats.iot.eu-central-1.amazonaws.com
     headers:
       Authorization: Bearer {APPLICATION_JWT_TOKEN}
       x-amz-customauthorizer-name: application-token

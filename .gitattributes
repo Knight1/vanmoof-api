@@ -1,0 +1,2 @@
+# Shell scripts need LF, also when checked out by Git for Windows with core.autocrlf=true
+*.sh text eol=lf
